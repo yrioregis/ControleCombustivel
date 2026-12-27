@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import DateTimePicker from "@react-native-community/datetimepicker";
 import {
   ActivityIndicator,
   Alert,
@@ -16,10 +17,7 @@ import {
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { getVehicle } from "../../src/services/vehicleService";
-import {
-  createRefueling,
-  getRefuelings,
-} from "../../src/services/refuelingService";
+import { createRefueling, getRefuelings } from "../../src/services/refuelingService";
 import { validateRefueling } from "../../src/utils/refuelingValidation";
 import type { FuelType } from "../../src/types/refueling";
 
@@ -37,6 +35,26 @@ function getCurrentDate() {
   const year = date.getFullYear();
 
   return `${day}/${month}/${year}`;
+}
+
+function formatDate(date: Date): string {
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
+
+  return `${day}/${month}/${year}`;
+}
+
+function getDateFromDisplay(value: string): Date {
+  const parsedDate = parseDate(value);
+
+  if (!parsedDate) {
+    return new Date();
+  }
+
+  const [year, month, day] = parsedDate.split("-").map(Number);
+
+  return new Date(year, month - 1, day);
 }
 
 function parseDate(value: string): string | null {
@@ -75,6 +93,7 @@ export default function AbastecimentosScreen() {
   const [pricePerLiter, setPricePerLiter] = useState("");
   const [isFullTank, setIsFullTank] = useState(false);
   const [refuelingDate, setRefuelingDate] = useState(getCurrentDate());
+  const [showDatePicker, setShowDatePicker] = useState(false);
   const [notes, setNotes] = useState("");
 
   const [loading, setLoading] = useState(true);
@@ -404,15 +423,44 @@ export default function AbastecimentosScreen() {
           </View>
 
           <Text style={styles.label}>Data do abastecimento</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="DD/MM/AAAA"
-            placeholderTextColor={colors.textSecondary}
-            value={refuelingDate}
-            onChangeText={setRefuelingDate}
-            keyboardType="numeric"
-            maxLength={10}
-          />
+
+          <TouchableOpacity
+            style={styles.datePickerButton}
+            onPress={() => setShowDatePicker(true)}
+            accessibilityRole="button"
+            accessibilityLabel={`Selecionar data do abastecimento. Data atual: ${refuelingDate}`}
+          >
+            <MaterialCommunityIcons
+              name="calendar-month-outline"
+              size={22}
+              color={colors.primary}
+            />
+
+            <Text style={styles.datePickerText}>
+              {refuelingDate}
+            </Text>
+
+            <MaterialCommunityIcons
+              name="chevron-down"
+              size={22}
+              color={colors.textSecondary}
+            />
+          </TouchableOpacity>
+
+          {showDatePicker && (
+            <DateTimePicker
+              value={getDateFromDisplay(refuelingDate)}
+              mode="date"
+              display="calendar"
+              onChange={(event, selectedDate) => {
+                setShowDatePicker(false);
+
+                if (event.type === "set" && selectedDate) {
+                  setRefuelingDate(formatDate(selectedDate));
+                }
+              }}
+            />
+          )}
 
           <Text style={styles.label}>Observações (opcional)</Text>
           <TextInput
@@ -648,5 +696,22 @@ const styles = StyleSheet.create({
     color: colors.surface,
     fontSize: typography.body,
     fontWeight: "700",
+  },
+  datePickerButton: {
+    minHeight: 52,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.md,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+  },
+
+  datePickerText: {
+    flex: 1,
+    color: colors.textPrimary,
+    fontSize: typography.body,
   },
 });

@@ -2,16 +2,17 @@
 import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-
-import { getRefuelings } from "../../src/services/refuelingService";
+import { deleteAllRefuelings, deleteRefueling, getRefuelings } from "../../src/services/refuelingService";
 import type { Refueling } from "../../src/types/refueling";
 
 import {
@@ -37,6 +38,66 @@ export default function HistoricoScreen() {
       setLoading(false);
     }
   }, []);
+
+  function handleDeleteRefueling(item: Refueling) {
+    Alert.alert(
+      "Excluir abastecimento",
+      `Deseja realmente excluir o abastecimento de ${formatDate(
+        item.refuelingDate
+      )}? Esta ação não poderá ser desfeita.`,
+      [
+        {
+          text: "Cancelar",
+          style: "cancel",
+        },
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              await deleteRefueling(item.id);
+              await loadRefuelings();
+            } catch (error) {
+              console.error("Erro ao excluir abastecimento:", error);
+              Alert.alert(
+                "Erro",
+                "Não foi possível excluir o abastecimento."
+              );
+            }
+          },
+        },
+      ]
+    );
+  }
+
+  function handleDeleteAllRefuelings() {
+    Alert.alert(
+      "Excluir todos os abastecimentos",
+      "Todos os registros serão excluídos permanentemente. Essa ação também afetará os indicadores e relatórios. Deseja continuar?",
+      [
+        {
+          text: "Cancelar",
+          style: "cancel",
+        },
+        {
+          text: "Excluir todos",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              await deleteAllRefuelings();
+              await loadRefuelings();
+            } catch (error) {
+              console.error("Erro ao excluir abastecimentos:", error);
+              Alert.alert(
+                "Erro",
+                "Não foi possível excluir os abastecimentos."
+              );
+            }
+          },
+        },
+      ]
+    );
+  }
 
   useFocusEffect(
     useCallback(() => {
@@ -108,6 +169,23 @@ export default function HistoricoScreen() {
           color={colors.primary}
         />
       </View>
+
+      {refuelings.length > 0 && (
+        <TouchableOpacity
+          style={styles.deleteAllButton}
+          onPress={handleDeleteAllRefuelings}
+          activeOpacity={0.7}
+        >
+          <MaterialCommunityIcons
+            name="delete-sweep-outline"
+            size={20}
+            color={colors.error}
+          />
+          <Text style={styles.deleteAllButtonText}>
+            Excluir todos os abastecimentos
+          </Text>
+        </TouchableOpacity>
+      )}
 
       {refuelings.length === 0 ? (
         <View style={styles.emptyCard}>
@@ -187,6 +265,17 @@ export default function HistoricoScreen() {
                     {item.isFullTank ? "Tanque cheio" : "Parcial"}
                   </Text>
                 </View>
+                    <TouchableOpacity
+                      style={styles.deleteButton}
+                      onPress={() => handleDeleteRefueling(item)}
+                      activeOpacity={0.7}
+                    >
+                      <MaterialCommunityIcons
+                        name="delete-outline"
+                        size={20}
+                        color={colors.error}
+                      />
+                    </TouchableOpacity>
               </View>
 
               <View style={styles.divider} />
@@ -322,6 +411,33 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     gap: spacing.sm,
+  },
+  deleteButton: {
+    width: 38,
+    height: 38,
+    borderRadius: borderRadius.md,
+    backgroundColor: "#FEE2E2",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  deleteAllButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: spacing.sm,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+    borderRadius: borderRadius.md,
+    borderWidth: 1,
+    borderColor: "#FECACA",
+    backgroundColor: "#FEF2F2",
+  },
+
+  deleteAllButtonText: {
+    color: colors.error,
+    fontSize: typography.body,
+    fontWeight: "600",
   },
   fuelHeader: {
     flexDirection: "row",

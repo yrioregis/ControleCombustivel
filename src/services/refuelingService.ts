@@ -85,3 +85,18 @@ export async function getRefuelings(): Promise<Refueling[]> {
     createdAt: row.created_at,
   }));
 }
+
+export async function deleteRefueling(id: number): Promise<void> {
+  const db = await getDatabase();
+
+  await db.runAsync(
+    `DELETE FROM refuelings WHERE id = ?`,
+    [id]
+  );
+}
+
+export async function deleteAllRefuelings(): Promise<void> {
+  const db = await getDatabase();
+
+  await db.runAsync(`DELETE FROM refuelings`);
+}
