@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 import { useFocusEffect } from "expo-router";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { getFuelReport } from "../../src/services/fuelReportService";
 import { getConsumptionByFuel } from "../../src/services/consumptionByFuelService";
@@ -18,6 +19,13 @@ import type {
   FuelReport,
   FuelReportFilter,
 } from "../../src/services/fuelReportService";
+
+import {
+  colors,
+  spacing,
+  borderRadius,
+  typography,
+} from "../../src/styles/theme";
 
 interface ReportData {
   fuelReport: FuelReport;
@@ -136,11 +144,15 @@ export default function RelatoriosScreen() {
     (data?.fuelReport.GASOLINA.totalCost ?? 0) +
     (data?.fuelReport.ETANOL.totalCost ?? 0);
 
+  const totalRefuelings =
+    (data?.fuelReport.GASOLINA.totalRefuelings ?? 0) +
+    (data?.fuelReport.ETANOL.totalRefuelings ?? 0);
+
   if (loading && !data) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#14532D" />
-        <Text style={styles.subtitle}>Carregando relatórios...</Text>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={styles.loadingText}>Carregando relatórios...</Text>
       </View>
     );
   }
@@ -153,7 +165,7 @@ export default function RelatoriosScreen() {
         <RefreshControl
           refreshing={loading}
           onRefresh={loadReports}
-          colors={["#14532D"]}
+          colors={[colors.primary]}
         />
       }
     >
@@ -164,77 +176,45 @@ export default function RelatoriosScreen() {
         </Text>
       </View>
 
-      <Text style={styles.sectionTitle}>Período do relatório</Text>
+      <View style={styles.sectionHeading}>
+        <View style={styles.headingIcon}>
+          <MaterialCommunityIcons
+            name="calendar-range"
+            size={20}
+            color={colors.primary}
+          />
+        </View>
+        <Text style={styles.sectionTitle}>Período do relatório</Text>
+      </View>
 
       <View style={styles.filterContainer}>
         <View style={styles.periodOptions}>
-          <Pressable
-            style={[
-              styles.periodButton,
-              period === "ALL" && styles.periodButtonActive,
-            ]}
-            onPress={() => setPeriod("ALL")}
-          >
-            <Text
+          {(
+            [
+              ["ALL", "Todo o período"],
+              ["CURRENT_MONTH", "Mês atual"],
+              ["MONTH", "Mês específico"],
+              ["YEAR", "Ano específico"],
+            ] as const
+          ).map(([value, label]) => (
+            <Pressable
+              key={value}
               style={[
-                styles.periodButtonText,
-                period === "ALL" && styles.periodButtonTextActive,
+                styles.periodButton,
+                period === value && styles.periodButtonActive,
               ]}
+              onPress={() => setPeriod(value)}
             >
-              Todo o período
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={[
-              styles.periodButton,
-              period === "CURRENT_MONTH" && styles.periodButtonActive,
-            ]}
-            onPress={() => setPeriod("CURRENT_MONTH")}
-          >
-            <Text
-              style={[
-                styles.periodButtonText,
-                period === "CURRENT_MONTH" && styles.periodButtonTextActive,
-              ]}
-            >
-              Mês atual
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={[
-              styles.periodButton,
-              period === "MONTH" && styles.periodButtonActive,
-            ]}
-            onPress={() => setPeriod("MONTH")}
-          >
-            <Text
-              style={[
-                styles.periodButtonText,
-                period === "MONTH" && styles.periodButtonTextActive,
-              ]}
-            >
-              Mês específico
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={[
-              styles.periodButton,
-              period === "YEAR" && styles.periodButtonActive,
-            ]}
-            onPress={() => setPeriod("YEAR")}
-          >
-            <Text
-              style={[
-                styles.periodButtonText,
-                period === "YEAR" && styles.periodButtonTextActive,
-              ]}
-            >
-              Ano específico
-            </Text>
-          </Pressable>
+              <Text
+                style={[
+                  styles.periodButtonText,
+                  period === value && styles.periodButtonTextActive,
+                ]}
+              >
+                {label}
+              </Text>
+            </Pressable>
+          ))}
         </View>
 
         {period === "MONTH" && (
@@ -328,91 +308,176 @@ export default function RelatoriosScreen() {
           </View>
         )}
 
-        <Text style={styles.periodDescription}>
-          {getPeriodDescription()}
-        </Text>
+        <View style={styles.periodDescription}>
+          <MaterialCommunityIcons
+            name="information-outline"
+            size={16}
+            color={colors.primary}
+          />
+          <Text style={styles.periodDescriptionText}>
+            {getPeriodDescription()}
+          </Text>
+        </View>
       </View>
 
-      <Text style={styles.sectionTitle}>Consumo médio histórico</Text>
+      <View style={styles.sectionHeading}>
+        <View style={styles.headingIcon}>
+          <MaterialCommunityIcons
+            name="chart-line"
+            size={20}
+            color={colors.primary}
+          />
+        </View>
+        <Text style={styles.sectionTitle}>Consumo médio histórico</Text>
+      </View>
 
       <Text style={styles.sectionDescription}>
         Calculado com base nos intervalos válidos de tanque cheio,
         independentemente do período selecionado.
       </Text>
 
-      <View style={styles.card}>
-        <Text style={styles.cardLabel}>Gasolina</Text>
-        <Text style={styles.cardValue}>
-          {formatConsumption(data?.gasolineConsumption ?? null)}
-        </Text>
+      <View style={styles.consumptionGrid}>
+        <View style={styles.consumptionCard}>
+          <View style={styles.gasolineIcon}>
+            <MaterialCommunityIcons
+              name="gas-station"
+              size={21}
+              color={colors.primary}
+            />
+          </View>
+          <Text style={styles.cardLabel}>Gasolina</Text>
+          <Text style={styles.consumptionValue}>
+            {formatConsumption(data?.gasolineConsumption ?? null)}
+          </Text>
+        </View>
+
+        <View style={styles.consumptionCard}>
+          <View style={styles.ethanolIcon}>
+            <MaterialCommunityIcons
+              name="leaf"
+              size={21}
+              color={colors.secondary}
+            />
+          </View>
+          <Text style={styles.cardLabel}>Etanol</Text>
+          <Text style={styles.consumptionValue}>
+            {formatConsumption(data?.ethanolConsumption ?? null)}
+          </Text>
+        </View>
       </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardLabel}>Etanol</Text>
-        <Text style={styles.cardValue}>
-          {formatConsumption(data?.ethanolConsumption ?? null)}
-        </Text>
+      <View style={styles.sectionHeading}>
+        <View style={styles.headingIcon}>
+          <MaterialCommunityIcons
+            name="wallet-outline"
+            size={20}
+            color={colors.primary}
+          />
+        </View>
+        <Text style={styles.sectionTitle}>Gastos e abastecimentos</Text>
       </View>
-
-      <Text style={styles.sectionTitle}>Gastos e abastecimentos</Text>
 
       <Text style={styles.sectionDescription}>
         {getPeriodDescription()}
       </Text>
 
-      <View style={styles.card}>
-        <Text style={styles.cardLabel}>Total gasto com gasolina</Text>
-        <Text style={styles.cardValue}>
-          {formatCurrency(data?.fuelReport.GASOLINA.totalCost ?? 0)}
-        </Text>
-        <Text style={styles.detail}>
-          {data?.fuelReport.GASOLINA.totalLiters.toFixed(2) ?? "0.00"} litros
-        </Text>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.cardLabel}>Total gasto com etanol</Text>
-        <Text style={styles.cardValue}>
-          {formatCurrency(data?.fuelReport.ETANOL.totalCost ?? 0)}
-        </Text>
-        <Text style={styles.detail}>
-          {data?.fuelReport.ETANOL.totalLiters.toFixed(2) ?? "0.00"} litros
-        </Text>
-      </View>
-
       <View style={styles.totalCard}>
         <Text style={styles.totalLabel}>Gasto total</Text>
-        <Text style={styles.totalValue}>
-          {formatCurrency(totalCost)}
-        </Text>
+        <Text style={styles.totalValue}>{formatCurrency(totalCost)}</Text>
+        <View style={styles.totalFooter}>
+          <MaterialCommunityIcons
+            name="receipt-text-outline"
+            size={17}
+            color={colors.primaryDark}
+          />
+          <Text style={styles.totalDescription}>
+            {totalRefuelings} abastecimentos no período
+          </Text>
+        </View>
       </View>
 
-      <Text style={styles.sectionTitle}>Resumo por combustível</Text>
+      <View style={styles.fuelReportCard}>
+        <View style={styles.reportHeader}>
+          <View style={styles.gasolineIcon}>
+            <MaterialCommunityIcons
+              name="gas-station"
+              size={21}
+              color={colors.primary}
+            />
+          </View>
+          <Text style={styles.reportTitle}>Gasolina</Text>
+        </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardLabel}>Gasolina</Text>
-        <Text style={styles.detail}>
-          {data?.fuelReport.GASOLINA.totalRefuelings ?? 0} abastecimentos
+        <Text style={styles.reportValue}>
+          {formatCurrency(data?.fuelReport.GASOLINA.totalCost ?? 0)}
         </Text>
-        <Text style={styles.detail}>
-          Preço médio:{" "}
-          {formatCurrency(
-            data?.fuelReport.GASOLINA.averagePricePerLiter ?? 0
-          )}/L
-        </Text>
+
+        <View style={styles.reportDetails}>
+          <View style={styles.reportDetail}>
+            <Text style={styles.detailLabel}>Litros</Text>
+            <Text style={styles.detailValue}>
+              {data?.fuelReport.GASOLINA.totalLiters.toFixed(2) ?? "0.00"} L
+            </Text>
+          </View>
+
+          <View style={styles.reportDetail}>
+            <Text style={styles.detailLabel}>Abastecimentos</Text>
+            <Text style={styles.detailValue}>
+              {data?.fuelReport.GASOLINA.totalRefuelings ?? 0}
+            </Text>
+          </View>
+
+          <View style={styles.reportDetail}>
+            <Text style={styles.detailLabel}>Preço médio/L</Text>
+            <Text style={styles.detailValue}>
+              {formatCurrency(
+                data?.fuelReport.GASOLINA.averagePricePerLiter ?? 0
+              )}
+            </Text>
+          </View>
+        </View>
       </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardLabel}>Etanol</Text>
-        <Text style={styles.detail}>
-          {data?.fuelReport.ETANOL.totalRefuelings ?? 0} abastecimentos
+      <View style={styles.fuelReportCard}>
+        <View style={styles.reportHeader}>
+          <View style={styles.ethanolIcon}>
+            <MaterialCommunityIcons
+              name="leaf"
+              size={21}
+              color={colors.secondary}
+            />
+          </View>
+          <Text style={styles.reportTitle}>Etanol</Text>
+        </View>
+
+        <Text style={styles.reportValue}>
+          {formatCurrency(data?.fuelReport.ETANOL.totalCost ?? 0)}
         </Text>
-        <Text style={styles.detail}>
-          Preço médio:{" "}
-          {formatCurrency(
-            data?.fuelReport.ETANOL.averagePricePerLiter ?? 0
-          )}/L
-        </Text>
+
+        <View style={styles.reportDetails}>
+          <View style={styles.reportDetail}>
+            <Text style={styles.detailLabel}>Litros</Text>
+            <Text style={styles.detailValue}>
+              {data?.fuelReport.ETANOL.totalLiters.toFixed(2) ?? "0.00"} L
+            </Text>
+          </View>
+
+          <View style={styles.reportDetail}>
+            <Text style={styles.detailLabel}>Abastecimentos</Text>
+            <Text style={styles.detailValue}>
+              {data?.fuelReport.ETANOL.totalRefuelings ?? 0}
+            </Text>
+          </View>
+
+          <View style={styles.reportDetail}>
+            <Text style={styles.detailLabel}>Preço médio/L</Text>
+            <Text style={styles.detailValue}>
+              {formatCurrency(
+                data?.fuelReport.ETANOL.averagePricePerLiter ?? 0
+              )}
+            </Text>
+          </View>
+        </View>
       </View>
     </ScrollView>
   );
@@ -421,124 +486,142 @@ export default function RelatoriosScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
   },
   content: {
-    padding: 20,
-    paddingTop: 32,
-    paddingBottom: 32,
+    padding: spacing.xl,
+    paddingTop: spacing.xxl,
+    paddingBottom: spacing.xxxl,
   },
   loadingContainer: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
     justifyContent: "center",
     alignItems: "center",
   },
+  loadingText: {
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.md,
+  },
   header: {
-    marginBottom: 28,
+    marginBottom: spacing.xl,
   },
   title: {
-    fontSize: 24,
+    fontSize: typography.title,
     fontWeight: "700",
-    color: "#14532D",
+    color: colors.primaryDark,
   },
   subtitle: {
-    fontSize: 14,
-    color: "#64748B",
-    marginTop: 8,
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.sm,
+  },
+  sectionHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    marginTop: spacing.lg,
+    marginBottom: spacing.md,
+  },
+  headingIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
   },
   sectionTitle: {
-    fontSize: 18,
+    flex: 1,
+    fontSize: typography.subtitle,
     fontWeight: "700",
-    color: "#1E293B",
-    marginBottom: 14,
-    marginTop: 12,
+    color: colors.textPrimary,
   },
   sectionDescription: {
-    fontSize: 13,
-    color: "#64748B",
+    fontSize: typography.caption,
+    color: colors.textSecondary,
     lineHeight: 19,
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   filterContainer: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
   },
   periodOptions: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 8,
+    gap: spacing.sm,
   },
   periodButton: {
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    backgroundColor: "#F1F5F9",
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.background,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
   },
   periodButtonActive: {
-    backgroundColor: "#14532D",
-    borderColor: "#14532D",
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   periodButtonText: {
-    fontSize: 12,
+    fontSize: typography.caption,
     fontWeight: "600",
-    color: "#475569",
+    color: colors.textSecondary,
   },
   periodButtonTextActive: {
-    color: "#FFFFFF",
+    color: colors.surface,
   },
   selectionContainer: {
-    marginTop: 20,
+    marginTop: spacing.lg,
   },
   filterLabel: {
-    fontSize: 13,
+    fontSize: typography.caption,
     fontWeight: "600",
-    color: "#475569",
-    marginBottom: 10,
+    color: colors.textSecondary,
+    marginBottom: spacing.sm,
   },
   monthOptions: {
-    gap: 8,
-    paddingBottom: 8,
+    gap: spacing.sm,
+    paddingBottom: spacing.sm,
   },
   monthButton: {
     minWidth: 48,
     alignItems: "center",
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    backgroundColor: "#F1F5F9",
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.background,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
   },
   monthButtonActive: {
-    backgroundColor: "#DCFCE7",
-    borderColor: "#14532D",
+    backgroundColor: colors.primaryLight,
+    borderColor: colors.primary,
   },
   monthButtonText: {
-    fontSize: 13,
+    fontSize: typography.caption,
     fontWeight: "600",
-    color: "#475569",
+    color: colors.textSecondary,
   },
   monthButtonTextActive: {
-    color: "#14532D",
+    color: colors.primaryDark,
   },
   yearSelector: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 24,
+    gap: spacing.xl,
   },
   yearButton: {
     width: 42,
     height: 42,
-    borderRadius: 8,
-    backgroundColor: "#F1F5F9",
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.background,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -548,56 +631,134 @@ const styles = StyleSheet.create({
   yearButtonText: {
     fontSize: 24,
     fontWeight: "600",
-    color: "#14532D",
+    color: colors.primary,
   },
   selectedYear: {
-    fontSize: 20,
+    fontSize: typography.subtitle,
     fontWeight: "700",
-    color: "#1E293B",
+    color: colors.textPrimary,
   },
   periodDescription: {
-    fontSize: 12,
-    color: "#64748B",
-    marginTop: 16,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    marginTop: spacing.lg,
   },
-  card: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
-    padding: 18,
-    marginBottom: 12,
+  periodDescriptionText: {
+    flex: 1,
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+  },
+  consumptionGrid: {
+    flexDirection: "row",
+    gap: spacing.md,
+  },
+  consumptionCard: {
+    flex: 1,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.lg,
+    padding: spacing.md,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
+  },
+  gasolineIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: spacing.sm,
+  },
+  ethanolIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: borderRadius.md,
+    backgroundColor: "#CCFBF1",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: spacing.sm,
   },
   cardLabel: {
-    fontSize: 13,
-    color: "#64748B",
-    marginBottom: 8,
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+    marginBottom: spacing.sm,
   },
-  cardValue: {
-    fontSize: 22,
+  consumptionValue: {
+    fontSize: typography.subtitle,
     fontWeight: "700",
-    color: "#14532D",
-  },
-  detail: {
-    fontSize: 13,
-    color: "#64748B",
-    marginTop: 6,
+    color: colors.primaryDark,
   },
   totalCard: {
-    backgroundColor: "#DCFCE7",
-    borderRadius: 12,
-    padding: 18,
-    marginTop: 8,
-    marginBottom: 16,
+    backgroundColor: colors.primaryLight,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    marginBottom: spacing.md,
   },
   totalLabel: {
-    fontSize: 13,
-    color: "#166534",
-    marginBottom: 8,
+    fontSize: typography.body,
+    fontWeight: "600",
+    color: colors.primaryDark,
   },
   totalValue: {
-    fontSize: 24,
+    fontSize: 30,
     fontWeight: "700",
-    color: "#14532D",
+    color: colors.primaryDark,
+    marginTop: spacing.sm,
+  },
+  totalFooter: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    marginTop: spacing.md,
+  },
+  totalDescription: {
+    fontSize: typography.caption,
+    color: colors.primaryDark,
+  },
+  fuelReportCard: {
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: spacing.md,
+  },
+  reportHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+  },
+  reportTitle: {
+    fontSize: typography.body,
+    fontWeight: "700",
+    color: colors.textPrimary,
+  },
+  reportValue: {
+    fontSize: typography.subtitle,
+    fontWeight: "700",
+    color: colors.primaryDark,
+    marginTop: spacing.sm,
+  },
+  reportDetails: {
+    flexDirection: "row",
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    marginTop: spacing.lg,
+    paddingTop: spacing.md,
+    gap: spacing.sm,
+  },
+  reportDetail: {
+    flex: 1,
+  },
+  detailLabel: {
+    fontSize: 11,
+    color: colors.textSecondary,
+  },
+  detailValue: {
+    fontSize: typography.caption,
+    fontWeight: "600",
+    color: colors.textPrimary,
+    marginTop: spacing.xs,
   },
 });

@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -12,6 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { getVehicle } from "../../src/services/vehicleService";
 import {
@@ -20,6 +22,13 @@ import {
 } from "../../src/services/refuelingService";
 import { validateRefueling } from "../../src/utils/refuelingValidation";
 import type { FuelType } from "../../src/types/refueling";
+
+import {
+  colors,
+  spacing,
+  borderRadius,
+  typography,
+} from "../../src/styles/theme";
 
 function getCurrentDate() {
   const date = new Date();
@@ -33,9 +42,7 @@ function getCurrentDate() {
 function parseDate(value: string): string | null {
   const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
 
-  if (!match) {
-    return null;
-  }
+  if (!match) return null;
 
   const day = Number(match[1]);
   const month = Number(match[2]);
@@ -103,8 +110,7 @@ export default function AbastecimentosScreen() {
     loadInitialData();
   }, []);
 
-  const totalCost =
-    parseNumber(liters) * parseNumber(pricePerLiter);
+  const totalCost = parseNumber(liters) * parseNumber(pricePerLiter);
 
   async function handleSave() {
     if (vehicleId === null) {
@@ -129,7 +135,10 @@ export default function AbastecimentosScreen() {
     }
 
     if (!normalizedDate) {
-      Alert.alert("Atenção", "Informe uma data válida no formato DD/MM/AAAA.");
+      Alert.alert(
+        "Atenção",
+        "Informe uma data válida no formato DD/MM/AAAA."
+      );
       return;
     }
 
@@ -186,7 +195,8 @@ export default function AbastecimentosScreen() {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={styles.subtitle}>Carregando formulário...</Text>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={styles.loadingText}>Carregando formulário...</Text>
       </View>
     );
   }
@@ -200,122 +210,221 @@ export default function AbastecimentosScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.title}>Novo abastecimento</Text>
-
-        <Text style={styles.subtitle}>
-          Informe os dados para registrar seu abastecimento.
-        </Text>
+        <View style={styles.header}>
+          <Text style={styles.title}>Novo abastecimento</Text>
+          <Text style={styles.subtitle}>
+            Informe os dados para registrar seu abastecimento.
+          </Text>
+        </View>
 
         {lastOdometer !== null && (
-          <Text style={styles.lastOdometer}>
-            Última quilometragem: {lastOdometer.toLocaleString("pt-BR")} km
-          </Text>
+          <View style={styles.lastOdometerCard}>
+            <MaterialCommunityIcons
+              name="speedometer"
+              size={22}
+              color={colors.primary}
+            />
+            <View style={styles.lastOdometerContent}>
+              <Text style={styles.lastOdometerLabel}>
+                Última quilometragem
+              </Text>
+              <Text style={styles.lastOdometerValue}>
+                {lastOdometer.toLocaleString("pt-BR")} km
+              </Text>
+            </View>
+          </View>
         )}
 
-        <Text style={styles.label}>Quilometragem atual (km)</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Ex.: 25000"
-          value={odometer}
-          onChangeText={setOdometer}
-          keyboardType="numeric"
-        />
-
-        <Text style={styles.label}>Tipo de combustível</Text>
-        <View style={styles.fuelOptions}>
-          <TouchableOpacity
-            style={[
-              styles.fuelOption,
-              fuelType === "GASOLINA" && styles.fuelOptionActive,
-            ]}
-            onPress={() => setFuelType("GASOLINA")}
-          >
-            <Text
-              style={[
-                styles.fuelOptionText,
-                fuelType === "GASOLINA" && styles.fuelOptionTextActive,
-              ]}
-            >
-              Gasolina
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.fuelOption,
-              fuelType === "ETANOL" && styles.fuelOptionActive,
-            ]}
-            onPress={() => setFuelType("ETANOL")}
-          >
-            <Text
-              style={[
-                styles.fuelOptionText,
-                fuelType === "ETANOL" && styles.fuelOptionTextActive,
-              ]}
-            >
-              Etanol
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        <Text style={styles.label}>Quantidade de litros</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Ex.: 40,5"
-          value={liters}
-          onChangeText={setLiters}
-          keyboardType="decimal-pad"
-        />
-
-        <Text style={styles.label}>Preço por litro (R$)</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Ex.: 5,89"
-          value={pricePerLiter}
-          onChangeText={setPricePerLiter}
-          keyboardType="decimal-pad"
-        />
-
-        <View style={styles.totalCard}>
-          <Text style={styles.totalLabel}>Valor total</Text>
-          <Text style={styles.totalValue}>{totalCostFormatted}</Text>
-        </View>
-
-        <View style={styles.switchRow}>
-          <View style={styles.switchContent}>
-            <Text style={styles.label}>Tanque cheio</Text>
-            <Text style={styles.switchDescription}>
-              Marque quando completar o tanque.
-            </Text>
+        <View style={styles.sectionCard}>
+          <View style={styles.sectionHeading}>
+            <View style={styles.sectionIcon}>
+              <MaterialCommunityIcons
+                name="car-outline"
+                size={20}
+                color={colors.primary}
+              />
+            </View>
+            <Text style={styles.sectionTitle}>Veículo e combustível</Text>
           </View>
 
-          <Switch
-            value={isFullTank}
-            onValueChange={setIsFullTank}
-            trackColor={{ false: "#CBD5E1", true: "#86EFAC" }}
-            thumbColor={isFullTank ? "#14532D" : "#F8FAFC"}
+          <Text style={styles.label}>Quilometragem atual (km)</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Ex.: 25000"
+            placeholderTextColor={colors.textSecondary}
+            value={odometer}
+            onChangeText={setOdometer}
+            keyboardType="numeric"
           />
+
+          <Text style={styles.label}>Tipo de combustível</Text>
+          <View style={styles.fuelOptions}>
+            <TouchableOpacity
+              style={[
+                styles.fuelOption,
+                fuelType === "GASOLINA" && styles.fuelOptionActive,
+              ]}
+              onPress={() => setFuelType("GASOLINA")}
+              activeOpacity={0.8}
+            >
+              <MaterialCommunityIcons
+                name="gas-station"
+                size={20}
+                color={
+                  fuelType === "GASOLINA"
+                    ? colors.primary
+                    : colors.textSecondary
+                }
+              />
+              <Text
+                style={[
+                  styles.fuelOptionText,
+                  fuelType === "GASOLINA" && styles.fuelOptionTextActive,
+                ]}
+              >
+                Gasolina
+              </Text>
+              {fuelType === "GASOLINA" && (
+                <MaterialCommunityIcons
+                  name="check-circle"
+                  size={18}
+                  color={colors.primary}
+                />
+              )}
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[
+                styles.fuelOption,
+                fuelType === "ETANOL" && styles.fuelOptionActive,
+              ]}
+              onPress={() => setFuelType("ETANOL")}
+              activeOpacity={0.8}
+            >
+              <MaterialCommunityIcons
+                name="leaf"
+                size={20}
+                color={
+                  fuelType === "ETANOL"
+                    ? colors.secondary
+                    : colors.textSecondary
+                }
+              />
+              <Text
+                style={[
+                  styles.fuelOptionText,
+                  fuelType === "ETANOL" && styles.fuelOptionTextActive,
+                ]}
+              >
+                Etanol
+              </Text>
+              {fuelType === "ETANOL" && (
+                <MaterialCommunityIcons
+                  name="check-circle"
+                  size={18}
+                  color={colors.secondary}
+                />
+              )}
+            </TouchableOpacity>
+          </View>
         </View>
 
-        <Text style={styles.label}>Data do abastecimento</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="DD/MM/AAAA"
-          value={refuelingDate}
-          onChangeText={setRefuelingDate}
-          keyboardType="numeric"
-          maxLength={10}
-        />
+        <View style={styles.sectionCard}>
+          <View style={styles.sectionHeading}>
+            <View style={styles.sectionIcon}>
+              <MaterialCommunityIcons
+                name="cash-multiple"
+                size={20}
+                color={colors.primary}
+              />
+            </View>
+            <Text style={styles.sectionTitle}>Detalhes do abastecimento</Text>
+          </View>
 
-        <Text style={styles.label}>Observações (opcional)</Text>
-        <TextInput
-          style={[styles.input, styles.notesInput]}
-          placeholder="Informações adicionais..."
-          value={notes}
-          onChangeText={setNotes}
-          multiline
-          maxLength={300}
-        />
+          <Text style={styles.label}>Quantidade de litros</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Ex.: 40,5"
+            placeholderTextColor={colors.textSecondary}
+            value={liters}
+            onChangeText={setLiters}
+            keyboardType="decimal-pad"
+          />
+
+          <Text style={styles.label}>Preço por litro (R$)</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Ex.: 5,89"
+            placeholderTextColor={colors.textSecondary}
+            value={pricePerLiter}
+            onChangeText={setPricePerLiter}
+            keyboardType="decimal-pad"
+          />
+
+          <View style={styles.totalCard}>
+            <View>
+              <Text style={styles.totalLabel}>Valor total</Text>
+              <Text style={styles.totalDescription}>
+                Quantidade × preço por litro
+              </Text>
+            </View>
+            <Text style={styles.totalValue}>{totalCostFormatted}</Text>
+          </View>
+        </View>
+
+        <View style={styles.sectionCard}>
+          <View style={styles.sectionHeading}>
+            <View style={styles.sectionIcon}>
+              <MaterialCommunityIcons
+                name="clipboard-text-outline"
+                size={20}
+                color={colors.primary}
+              />
+            </View>
+            <Text style={styles.sectionTitle}>Informações adicionais</Text>
+          </View>
+
+          <View style={styles.switchRow}>
+            <View style={styles.switchContent}>
+              <Text style={styles.labelNoMargin}>Tanque cheio</Text>
+              <Text style={styles.switchDescription}>
+                Marque quando completar o tanque.
+              </Text>
+            </View>
+
+            <Switch
+              value={isFullTank}
+              onValueChange={setIsFullTank}
+              trackColor={{
+                false: colors.disabled,
+                true: colors.primaryLight,
+              }}
+              thumbColor={isFullTank ? colors.primary : colors.surface}
+            />
+          </View>
+
+          <Text style={styles.label}>Data do abastecimento</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="DD/MM/AAAA"
+            placeholderTextColor={colors.textSecondary}
+            value={refuelingDate}
+            onChangeText={setRefuelingDate}
+            keyboardType="numeric"
+            maxLength={10}
+          />
+
+          <Text style={styles.label}>Observações (opcional)</Text>
+          <TextInput
+            style={[styles.input, styles.notesInput]}
+            placeholder="Informações adicionais..."
+            placeholderTextColor={colors.textSecondary}
+            value={notes}
+            onChangeText={setNotes}
+            multiline
+            maxLength={300}
+          />
+        </View>
 
         <TouchableOpacity
           style={[styles.button, saving && styles.buttonDisabled]}
@@ -323,9 +432,20 @@ export default function AbastecimentosScreen() {
           disabled={saving}
           activeOpacity={0.8}
         >
-          <Text style={styles.buttonText}>
-            {saving ? "Salvando..." : "Registrar abastecimento"}
-          </Text>
+          {saving ? (
+            <ActivityIndicator color={colors.surface} />
+          ) : (
+            <>
+              <MaterialCommunityIcons
+                name="check-circle-outline"
+                size={21}
+                color={colors.surface}
+              />
+              <Text style={styles.buttonText}>
+                Registrar abastecimento
+              </Text>
+            </>
+          )}
         </TouchableOpacity>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -335,129 +455,198 @@ export default function AbastecimentosScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
   },
   content: {
-    padding: 20,
-    paddingTop: 28,
-    paddingBottom: 40,
+    padding: spacing.xl,
+    paddingTop: spacing.xxl,
+    paddingBottom: spacing.xxxl,
   },
   loadingContainer: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
     justifyContent: "center",
     alignItems: "center",
   },
+  loadingText: {
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.md,
+  },
+  header: {
+    marginBottom: spacing.lg,
+  },
   title: {
-    fontSize: 24,
+    fontSize: typography.title,
     fontWeight: "700",
-    color: "#14532D",
+    color: colors.primaryDark,
   },
   subtitle: {
-    fontSize: 14,
-    color: "#64748B",
-    marginTop: 8,
-    marginBottom: 20,
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.sm,
   },
-  lastOdometer: {
-    fontSize: 13,
-    color: "#166534",
-    backgroundColor: "#DCFCE7",
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 12,
+  lastOdometerCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.primaryLight,
+    borderRadius: borderRadius.md,
+    padding: spacing.md,
+    gap: spacing.md,
+    marginBottom: spacing.md,
+  },
+  lastOdometerContent: {
+    flex: 1,
+  },
+  lastOdometerLabel: {
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+  },
+  lastOdometerValue: {
+    fontSize: typography.body,
+    fontWeight: "700",
+    color: colors.primaryDark,
+    marginTop: spacing.xs,
+  },
+  sectionCard: {
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: spacing.md,
+  },
+  sectionHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    marginBottom: spacing.sm,
+  },
+  sectionIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  sectionTitle: {
+    flex: 1,
+    fontSize: typography.body,
+    fontWeight: "700",
+    color: colors.textPrimary,
   },
   label: {
-    fontSize: 14,
+    fontSize: typography.body,
     fontWeight: "600",
-    color: "#334155",
-    marginBottom: 8,
-    marginTop: 16,
+    color: colors.textPrimary,
+    marginTop: spacing.lg,
+    marginBottom: spacing.sm,
+  },
+  labelNoMargin: {
+    fontSize: typography.body,
+    fontWeight: "600",
+    color: colors.textPrimary,
   },
   input: {
     minHeight: 50,
     borderWidth: 1,
-    borderColor: "#CBD5E1",
-    borderRadius: 10,
-    paddingHorizontal: 14,
+    borderColor: colors.border,
+    borderRadius: borderRadius.md,
+    paddingHorizontal: spacing.md,
     fontSize: 16,
-    backgroundColor: "#FFFFFF",
-    color: "#1E293B",
+    backgroundColor: colors.surface,
+    color: colors.textPrimary,
   },
   fuelOptions: {
     flexDirection: "row",
-    gap: 12,
+    gap: spacing.md,
   },
   fuelOption: {
     flex: 1,
-    height: 48,
+    minHeight: 54,
+    flexDirection: "row",
     borderWidth: 1,
-    borderColor: "#CBD5E1",
-    borderRadius: 10,
+    borderColor: colors.border,
+    borderRadius: borderRadius.md,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
+    gap: spacing.sm,
+    paddingHorizontal: spacing.sm,
   },
   fuelOptionActive: {
-    borderColor: "#14532D",
-    backgroundColor: "#DCFCE7",
+    borderColor: colors.primary,
+    backgroundColor: colors.primaryLight,
   },
   fuelOptionText: {
-    fontSize: 14,
+    fontSize: typography.body,
     fontWeight: "600",
-    color: "#64748B",
+    color: colors.textSecondary,
   },
   fuelOptionTextActive: {
-    color: "#14532D",
+    color: colors.primaryDark,
   },
   totalCard: {
-    backgroundColor: "#DCFCE7",
-    padding: 16,
-    borderRadius: 10,
-    marginTop: 20,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: colors.primaryLight,
+    padding: spacing.lg,
+    borderRadius: borderRadius.md,
+    marginTop: spacing.xl,
+    gap: spacing.sm,
   },
   totalLabel: {
-    fontSize: 13,
-    color: "#166534",
+    fontSize: typography.body,
+    fontWeight: "700",
+    color: colors.primaryDark,
+  },
+  totalDescription: {
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
   },
   totalValue: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "700",
-    color: "#14532D",
-    marginTop: 4,
+    color: colors.primaryDark,
   },
   switchRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: 12,
+    paddingVertical: spacing.sm,
   },
   switchContent: {
     flex: 1,
   },
   switchDescription: {
-    fontSize: 12,
-    color: "#64748B",
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
   },
   notesInput: {
     minHeight: 90,
     textAlignVertical: "top",
-    paddingTop: 12,
+    paddingTop: spacing.md,
   },
   button: {
-    height: 54,
-    backgroundColor: "#14532D",
-    borderRadius: 10,
+    minHeight: 54,
+    flexDirection: "row",
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.md,
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 28,
+    marginTop: spacing.md,
+    gap: spacing.sm,
   },
   buttonDisabled: {
     opacity: 0.6,
   },
   buttonText: {
-    color: "#FFFFFF",
-    fontSize: 16,
+    color: colors.surface,
+    fontSize: typography.body,
     fontWeight: "700",
   },
 });

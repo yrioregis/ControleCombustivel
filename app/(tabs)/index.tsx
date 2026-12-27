@@ -9,10 +9,18 @@ import {
   View,
 } from "react-native";
 import { useFocusEffect } from "expo-router";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { getVehicle } from "../../src/services/vehicleService";
 import { getFuelStatistics } from "../../src/services/fuelStatisticsService";
 import { getConsumptionByFuel } from "../../src/services/consumptionByFuelService";
+
+import {
+  colors,
+  spacing,
+  borderRadius,
+  typography,
+} from "../../src/styles/theme";
 
 interface DashboardData {
   vehicleName: string;
@@ -66,14 +74,14 @@ export default function DashboardScreen() {
   }
 
   function formatConsumption(value: number | null) {
-    return value !== null ? `${value.toFixed(2)} km/l` : "--";
+    return value !== null ? value.toFixed(2) : "--";
   }
 
   if (loading && !data) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#14532D" />
-        <Text style={styles.subtitle}>Carregando indicadores...</Text>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={styles.loadingText}>Carregando indicadores...</Text>
       </View>
     );
   }
@@ -86,62 +94,167 @@ export default function DashboardScreen() {
         <RefreshControl
           refreshing={loading}
           onRefresh={loadDashboard}
-          colors={["#14532D"]}
+          colors={[colors.primary]}
         />
       }
     >
       <View style={styles.header}>
-        <Text style={styles.greeting}>Controle Combustível</Text>
-        <Text style={styles.vehicleName}>
-          {data?.vehicleName}
+        <View style={styles.headerIcon}>
+          <MaterialCommunityIcons
+            name="car-outline"
+            size={26}
+            color={colors.primary}
+          />
+        </View>
+
+        <View style={styles.headerText}>
+          <Text style={styles.greeting}>Controle Combustível</Text>
+          <Text style={styles.vehicleName}>{data?.vehicleName}</Text>
+        </View>
+
+        <View style={styles.statusIcon}>
+          <MaterialCommunityIcons
+            name="check-circle"
+            size={20}
+            color={colors.secondary}
+          />
+        </View>
+      </View>
+
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>Visão geral</Text>
+
+        <View style={styles.updatedBadge}>
+          <View style={styles.updatedDot} />
+          <Text style={styles.updatedText}>Atualizado</Text>
+        </View>
+      </View>
+
+      <View style={styles.consumptionCard}>
+        <View style={styles.cardHeading}>
+          <View style={styles.headingIcon}>
+            <MaterialCommunityIcons
+              name="chart-line"
+              size={20}
+              color={colors.primary}
+            />
+          </View>
+
+          <Text style={styles.cardTitle}>
+            Rendimento por combustível
+          </Text>
+        </View>
+
+        <View style={styles.consumptionGrid}>
+          <View style={styles.fuelCard}>
+            <View style={styles.fuelIconGasoline}>
+              <MaterialCommunityIcons
+                name="gas-station"
+                size={20}
+                color={colors.primary}
+              />
+            </View>
+
+            <Text style={styles.fuelLabel}>Gasolina</Text>
+
+            <Text style={styles.consumptionValue}>
+              {formatConsumption(data?.gasolineConsumption ?? null)}
+            </Text>
+
+            <Text style={styles.unitLabel}>km/l</Text>
+          </View>
+
+          <View style={styles.fuelCard}>
+            <View style={styles.fuelIconEthanol}>
+              <MaterialCommunityIcons
+                name="leaf"
+                size={20}
+                color={colors.secondary}
+              />
+            </View>
+
+            <Text style={styles.fuelLabel}>Etanol</Text>
+
+            <Text style={styles.consumptionValue}>
+              {formatConsumption(data?.ethanolConsumption ?? null)}
+            </Text>
+
+            <Text style={styles.unitLabel}>km/l</Text>
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.expenseCard}>
+        <View style={styles.expenseIcon}>
+          <MaterialCommunityIcons
+            name="wallet-outline"
+            size={22}
+            color={colors.primary}
+          />
+        </View>
+
+        <Text style={styles.expenseLabel}>Total gasto</Text>
+
+        <Text style={styles.expenseValue}>
+          {formatCurrency(data?.totalCost ?? 0)}
+        </Text>
+
+        <Text style={styles.expenseDescription}>
+          Valor acumulado em abastecimentos
         </Text>
       </View>
 
-      <Text style={styles.sectionTitle}>Visão geral</Text>
+      <View style={styles.statisticsGrid}>
+        <View style={styles.statisticCard}>
+          <View style={styles.statisticIcon}>
+            <MaterialCommunityIcons
+              name="fuel"
+              size={20}
+              color={colors.primary}
+            />
+          </View>
 
-      <View style={styles.grid}>
-        <View style={styles.card}>
-          <Text style={styles.cardLabel}>Consumo médio — Gasolina</Text>
-          <Text style={styles.cardValue}>
-            {formatConsumption(data?.gasolineConsumption ?? null)}
-          </Text>
-        </View>
+          <Text style={styles.statisticLabel}>Litros abastecidos</Text>
 
-        <View style={styles.card}>
-          <Text style={styles.cardLabel}>Consumo médio — Etanol</Text>
-          <Text style={styles.cardValue}>
-            {formatConsumption(data?.ethanolConsumption ?? null)}
-          </Text>
-        </View>
-
-        <View style={styles.card}>
-          <Text style={styles.cardLabel}>Total gasto</Text>
-          <Text style={styles.cardValue}>
-            {formatCurrency(data?.totalCost ?? 0)}
-          </Text>
-        </View>
-
-        <View style={styles.card}>
-          <Text style={styles.cardLabel}>Litros abastecidos</Text>
-          <Text style={styles.cardValue}>
+          <Text style={styles.statisticValue}>
             {(data?.totalLiters ?? 0).toFixed(2)} L
           </Text>
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.cardLabel}>Abastecimentos</Text>
-          <Text style={styles.cardValue}>
+        <View style={styles.statisticCard}>
+          <View style={styles.statisticIcon}>
+            <MaterialCommunityIcons
+              name="receipt-text-outline"
+              size={20}
+              color={colors.primary}
+            />
+          </View>
+
+          <Text style={styles.statisticLabel}>Abastecimentos</Text>
+
+          <Text style={styles.statisticValue}>
             {data?.totalRefuelings ?? 0}
           </Text>
         </View>
       </View>
 
       <View style={styles.infoCard}>
-        <Text style={styles.infoTitle}>Acompanhe seu veículo</Text>
-        <Text style={styles.infoText}>
-          Registre seus abastecimentos para acompanhar o consumo,
-          a autonomia e os gastos com combustível.
-        </Text>
+        <View style={styles.infoIcon}>
+          <MaterialCommunityIcons
+            name="information-outline"
+            size={22}
+            color={colors.primary}
+          />
+        </View>
+
+        <View style={styles.infoContent}>
+          <Text style={styles.infoTitle}>Acompanhe seu veículo</Text>
+
+          <Text style={styles.infoText}>
+            Registre seus abastecimentos para acompanhar o consumo,
+            a autonomia e os gastos com combustível.
+          </Text>
+        </View>
       </View>
     </ScrollView>
   );
@@ -150,83 +263,254 @@ export default function DashboardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
   },
   content: {
-    padding: 20,
-    paddingTop: 32,
-    paddingBottom: 32,
+    padding: spacing.xl,
+    paddingTop: spacing.xxl,
+    paddingBottom: spacing.xxxl,
   },
   loadingContainer: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
     justifyContent: "center",
     alignItems: "center",
   },
+  loadingText: {
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.md,
+  },
   header: {
-    marginBottom: 28,
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: spacing.xxl,
+    gap: spacing.md,
+  },
+  headerIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  headerText: {
+    flex: 1,
   },
   greeting: {
-    fontSize: 24,
+    fontSize: typography.title,
     fontWeight: "700",
-    color: "#14532D",
+    color: colors.primaryDark,
   },
   vehicleName: {
-    fontSize: 15,
-    color: "#64748B",
-    marginTop: 6,
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
+  },
+  statusIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: borderRadius.pill,
+    backgroundColor: "#CCFBF1",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: spacing.md,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: typography.subtitle,
     fontWeight: "700",
-    color: "#1E293B",
-    marginBottom: 14,
+    color: colors.textPrimary,
   },
-  grid: {
+  updatedBadge: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
+    alignItems: "center",
+    backgroundColor: colors.primaryLight,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderRadius: borderRadius.pill,
+    gap: spacing.xs,
   },
-  card: {
-    width: "48%",
-    minHeight: 112,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
-    padding: 16,
-    justifyContent: "center",
+  updatedDot: {
+    width: 7,
+    height: 7,
+    borderRadius: borderRadius.pill,
+    backgroundColor: colors.secondary,
+  },
+  updatedText: {
+    fontSize: typography.caption,
+    color: colors.primaryDark,
+    fontWeight: "600",
+  },
+  consumptionCard: {
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
+    marginBottom: spacing.md,
   },
-  cardLabel: {
-    fontSize: 12,
-    color: "#64748B",
-    marginBottom: 10,
+  cardHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    marginBottom: spacing.lg,
   },
-  cardValue: {
-    fontSize: 19,
+  headingIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  cardTitle: {
+    fontSize: typography.body,
     fontWeight: "700",
-    color: "#14532D",
+    color: colors.textPrimary,
+  },
+  consumptionGrid: {
+    flexDirection: "row",
+    gap: spacing.md,
+  },
+  fuelCard: {
+    flex: 1,
+    backgroundColor: colors.background,
+    borderRadius: borderRadius.lg,
+    padding: spacing.md,
+    alignItems: "flex-start",
+  },
+  fuelIconGasoline: {
+    width: 36,
+    height: 36,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: spacing.sm,
+  },
+  fuelIconEthanol: {
+    width: 36,
+    height: 36,
+    borderRadius: borderRadius.md,
+    backgroundColor: "#CCFBF1",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: spacing.sm,
+  },
+  fuelLabel: {
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginBottom: spacing.sm,
+  },
+  consumptionValue: {
+    fontSize: typography.value,
+    fontWeight: "700",
+    color: colors.primaryDark,
+  },
+  unitLabel: {
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
+  },
+  expenseCard: {
+    backgroundColor: colors.primaryLight,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    marginBottom: spacing.md,
+  },
+  expenseIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.surface,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: spacing.md,
+  },
+  expenseLabel: {
+    fontSize: typography.body,
+    color: colors.primaryDark,
+    fontWeight: "600",
+  },
+  expenseValue: {
+    fontSize: 30,
+    fontWeight: "700",
+    color: colors.primaryDark,
+    marginTop: spacing.xs,
+  },
+  expenseDescription: {
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+    marginTop: spacing.sm,
+  },
+  statisticsGrid: {
+    flexDirection: "row",
+    gap: spacing.md,
+    marginBottom: spacing.md,
+  },
+  statisticCard: {
+    flex: 1,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.lg,
+    padding: spacing.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  statisticIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: spacing.md,
+  },
+  statisticLabel: {
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+    marginBottom: spacing.sm,
+  },
+  statisticValue: {
+    fontSize: typography.subtitle,
+    fontWeight: "700",
+    color: colors.primaryDark,
   },
   infoCard: {
-    backgroundColor: "#DCFCE7",
-    borderRadius: 12,
-    padding: 18,
-    marginTop: 24,
+    flexDirection: "row",
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.lg,
+    padding: spacing.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    gap: spacing.md,
+    marginTop: spacing.md,
+  },
+  infoIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  infoContent: {
+    flex: 1,
   },
   infoTitle: {
-    fontSize: 15,
+    fontSize: typography.body,
     fontWeight: "700",
-    color: "#166534",
-    marginBottom: 8,
+    color: colors.primaryDark,
+    marginBottom: spacing.sm,
   },
   infoText: {
-    fontSize: 13,
+    fontSize: typography.caption,
     lineHeight: 20,
-    color: "#166534",
-  },
-  subtitle: {
-    fontSize: 14,
-    color: "#64748B",
-    marginTop: 12,
+    color: colors.textSecondary,
   },
 });

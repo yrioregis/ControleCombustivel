@@ -9,9 +9,17 @@ import {
   View,
 } from "react-native";
 import { useFocusEffect } from "expo-router";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { getRefuelings } from "../../src/services/refuelingService";
 import type { Refueling } from "../../src/types/refueling";
+
+import {
+  colors,
+  spacing,
+  borderRadius,
+  typography,
+} from "../../src/styles/theme";
 
 export default function HistoricoScreen() {
   const [refuelings, setRefuelings] = useState<Refueling[]>([]);
@@ -51,8 +59,8 @@ export default function HistoricoScreen() {
   if (loading && refuelings.length === 0) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#14532D" />
-        <Text style={styles.subtitle}>Carregando histórico...</Text>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={styles.loadingText}>Carregando histórico...</Text>
       </View>
     );
   }
@@ -65,25 +73,56 @@ export default function HistoricoScreen() {
         <RefreshControl
           refreshing={loading}
           onRefresh={loadRefuelings}
-          colors={["#14532D"]}
+          colors={[colors.primary]}
         />
       }
     >
-      <Text style={styles.title}>Histórico</Text>
-      <Text style={styles.subtitle}>
-        Consulte todos os abastecimentos registrados.
-      </Text>
+      <View style={styles.header}>
+        <Text style={styles.title}>Histórico</Text>
+        <Text style={styles.subtitle}>
+          Consulte todos os abastecimentos registrados.
+        </Text>
+      </View>
 
-      <View style={styles.summary}>
-        <Text style={styles.summaryLabel}>Total de abastecimentos</Text>
-        <Text style={styles.summaryValue}>{refuelings.length}</Text>
+      <View style={styles.summaryCard}>
+        <View style={styles.summaryIcon}>
+          <MaterialCommunityIcons
+            name="receipt-text-outline"
+            size={24}
+            color={colors.primary}
+          />
+        </View>
+
+        <View style={styles.summaryContent}>
+          <Text style={styles.summaryLabel}>
+            Total de abastecimentos
+          </Text>
+          <Text style={styles.summaryValue}>
+            {refuelings.length}
+          </Text>
+        </View>
+
+        <MaterialCommunityIcons
+          name="history"
+          size={28}
+          color={colors.primary}
+        />
       </View>
 
       {refuelings.length === 0 ? (
         <View style={styles.emptyCard}>
+          <View style={styles.emptyIcon}>
+            <MaterialCommunityIcons
+              name="gas-station-outline"
+              size={36}
+              color={colors.primary}
+            />
+          </View>
+
           <Text style={styles.emptyTitle}>
             Nenhum abastecimento registrado
           </Text>
+
           <Text style={styles.emptyText}>
             Seus abastecimentos aparecerão aqui após serem cadastrados.
           </Text>
@@ -93,13 +132,40 @@ export default function HistoricoScreen() {
           {refuelings.map((item) => (
             <View key={item.id} style={styles.card}>
               <View style={styles.cardHeader}>
-                <View>
-                  <Text style={styles.fuelType}>
-                    {item.fuelType === "GASOLINA" ? "Gasolina" : "Etanol"}
-                  </Text>
-                  <Text style={styles.date}>
-                    {formatDate(item.refuelingDate)}
-                  </Text>
+                <View style={styles.fuelHeader}>
+                  <View
+                    style={[
+                      styles.fuelIcon,
+                      item.fuelType === "GASOLINA"
+                        ? styles.gasolineIcon
+                        : styles.ethanolIcon,
+                    ]}
+                  >
+                    <MaterialCommunityIcons
+                      name={
+                        item.fuelType === "GASOLINA"
+                          ? "gas-station"
+                          : "leaf"
+                      }
+                      size={21}
+                      color={
+                        item.fuelType === "GASOLINA"
+                          ? colors.primary
+                          : colors.secondary
+                      }
+                    />
+                  </View>
+
+                  <View style={styles.fuelInfo}>
+                    <Text style={styles.fuelType}>
+                      {item.fuelType === "GASOLINA"
+                        ? "Gasolina"
+                        : "Etanol"}
+                    </Text>
+                    <Text style={styles.date}>
+                      {formatDate(item.refuelingDate)}
+                    </Text>
+                  </View>
                 </View>
 
                 <View
@@ -157,7 +223,15 @@ export default function HistoricoScreen() {
 
               {item.notes ? (
                 <View style={styles.notesContainer}>
-                  <Text style={styles.notesLabel}>Observações</Text>
+                  <View style={styles.notesHeading}>
+                    <MaterialCommunityIcons
+                      name="note-text-outline"
+                      size={16}
+                      color={colors.textSecondary}
+                    />
+                    <Text style={styles.notesLabel}>Observações</Text>
+                  </View>
+
                   <Text style={styles.notesText}>{item.notes}</Text>
                 </View>
               ) : null}
@@ -172,75 +246,119 @@ export default function HistoricoScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
   },
   content: {
-    padding: 20,
-    paddingTop: 28,
-    paddingBottom: 40,
+    padding: spacing.xl,
+    paddingTop: spacing.xxl,
+    paddingBottom: spacing.xxxl,
   },
   loadingContainer: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
     justifyContent: "center",
     alignItems: "center",
   },
+  loadingText: {
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.md,
+  },
+  header: {
+    marginBottom: spacing.lg,
+  },
   title: {
-    fontSize: 24,
+    fontSize: typography.title,
     fontWeight: "700",
-    color: "#14532D",
+    color: colors.primaryDark,
   },
   subtitle: {
-    fontSize: 14,
-    color: "#64748B",
-    marginTop: 8,
-    marginBottom: 20,
+    fontSize: typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.sm,
   },
-  summary: {
-    backgroundColor: "#DCFCE7",
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 20,
+  summaryCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.primaryLight,
+    padding: spacing.lg,
+    borderRadius: borderRadius.xl,
+    marginBottom: spacing.xl,
+    gap: spacing.md,
+  },
+  summaryIcon: {
+    width: 46,
+    height: 46,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.surface,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  summaryContent: {
+    flex: 1,
   },
   summaryLabel: {
-    fontSize: 13,
-    color: "#166534",
+    fontSize: typography.caption,
+    color: colors.textSecondary,
   },
   summaryValue: {
-    fontSize: 26,
+    fontSize: typography.value,
     fontWeight: "700",
-    color: "#14532D",
-    marginTop: 4,
+    color: colors.primaryDark,
+    marginTop: spacing.xs,
   },
   list: {
-    gap: 14,
+    gap: spacing.md,
   },
   card: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
-    padding: 16,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
   },
   cardHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    gap: spacing.sm,
+  },
+  fuelHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    flex: 1,
+    gap: spacing.md,
+  },
+  fuelIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: borderRadius.md,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  gasolineIcon: {
+    backgroundColor: colors.primaryLight,
+  },
+  ethanolIcon: {
+    backgroundColor: "#CCFBF1",
+  },
+  fuelInfo: {
+    flex: 1,
   },
   fuelType: {
-    fontSize: 17,
+    fontSize: typography.body,
     fontWeight: "700",
-    color: "#1E293B",
+    color: colors.textPrimary,
   },
   date: {
-    fontSize: 13,
-    color: "#64748B",
-    marginTop: 4,
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
   },
   tankBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 20,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.pill,
   },
   fullTankBadge: {
     backgroundColor: "#DCFCE7",
@@ -249,7 +367,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FEF3C7",
   },
   tankBadgeText: {
-    fontSize: 11,
+    fontSize: typography.caption,
     fontWeight: "600",
   },
   fullTankText: {
@@ -260,68 +378,83 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: "#E2E8F0",
-    marginVertical: 14,
+    backgroundColor: colors.border,
+    marginVertical: spacing.lg,
   },
   detailsGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    rowGap: 16,
+    rowGap: spacing.lg,
   },
   detail: {
     width: "50%",
   },
   detailLabel: {
-    fontSize: 12,
-    color: "#64748B",
+    fontSize: typography.caption,
+    color: colors.textSecondary,
   },
   detailValue: {
-    fontSize: 14,
+    fontSize: typography.body,
     fontWeight: "600",
-    color: "#334155",
-    marginTop: 4,
+    color: colors.textPrimary,
+    marginTop: spacing.xs,
   },
   totalValue: {
-    fontSize: 15,
+    fontSize: typography.body,
     fontWeight: "700",
-    color: "#14532D",
-    marginTop: 4,
+    color: colors.primaryDark,
+    marginTop: spacing.xs,
   },
   notesContainer: {
-    marginTop: 14,
-    padding: 12,
-    backgroundColor: "#F8FAFC",
-    borderRadius: 8,
+    marginTop: spacing.lg,
+    padding: spacing.md,
+    backgroundColor: colors.background,
+    borderRadius: borderRadius.md,
+  },
+  notesHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.xs,
   },
   notesLabel: {
-    fontSize: 12,
+    fontSize: typography.caption,
     fontWeight: "600",
-    color: "#64748B",
+    color: colors.textSecondary,
   },
   notesText: {
-    fontSize: 13,
-    color: "#334155",
-    marginTop: 4,
+    fontSize: typography.body,
+    color: colors.textPrimary,
+    marginTop: spacing.sm,
+    lineHeight: 20,
   },
   emptyCard: {
-    backgroundColor: "#FFFFFF",
-    padding: 24,
-    borderRadius: 12,
+    backgroundColor: colors.surface,
+    padding: spacing.xl,
+    borderRadius: borderRadius.xl,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
+  },
+  emptyIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: borderRadius.pill,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: spacing.lg,
   },
   emptyTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#334155",
+    fontSize: typography.body,
+    fontWeight: "700",
+    color: colors.textPrimary,
     textAlign: "center",
   },
   emptyText: {
-    fontSize: 13,
-    color: "#64748B",
+    fontSize: typography.caption,
+    color: colors.textSecondary,
     textAlign: "center",
-    marginTop: 8,
+    marginTop: spacing.sm,
     lineHeight: 20,
   },
 });
