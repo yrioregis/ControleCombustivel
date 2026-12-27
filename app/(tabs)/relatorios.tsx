@@ -490,7 +490,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.xl,
-    paddingTop: spacing.xxl,
+    paddingTop: 48,
     paddingBottom: spacing.xxxl,
   },
   loadingContainer: {

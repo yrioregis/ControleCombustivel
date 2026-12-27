@@ -109,7 +109,7 @@ export default function DashboardScreen() {
         </View>
 
         <View style={styles.headerText}>
-          <Text style={styles.greeting}>Controle Combustível</Text>
+          <Text style={styles.greeting}>Abastecí</Text>
           <Text style={styles.vehicleName}>{data?.vehicleName}</Text>
         </View>
 
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.xl,
-    paddingTop: spacing.xxl,
+    paddingTop: 48,
     paddingBottom: spacing.xxxl,
   },
   loadingContainer: {
