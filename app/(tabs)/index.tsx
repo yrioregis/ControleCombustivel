@@ -12,11 +12,12 @@ import { useFocusEffect } from "expo-router";
 
 import { getVehicle } from "../../src/services/vehicleService";
 import { getFuelStatistics } from "../../src/services/fuelStatisticsService";
-import { getAverageConsumption } from "../../src/services/consumptionService";
+import { getConsumptionByFuel } from "../../src/services/consumptionByFuelService";
 
 interface DashboardData {
   vehicleName: string;
-  averageConsumption: number | null;
+  gasolineConsumption: number | null;
+  ethanolConsumption: number | null;
   totalCost: number;
   totalLiters: number;
   totalRefuelings: number;
@@ -33,12 +34,13 @@ export default function DashboardScreen() {
       const [vehicle, statistics, consumption] = await Promise.all([
         getVehicle(),
         getFuelStatistics(),
-        getAverageConsumption(),
+        getConsumptionByFuel(),
       ]);
 
       setData({
         vehicleName: vehicle?.name ?? "Veículo não cadastrado",
-        averageConsumption: consumption,
+        gasolineConsumption: consumption.GASOLINA.averageConsumption,
+        ethanolConsumption: consumption.ETANOL.averageConsumption,
         totalCost: statistics.totalCost,
         totalLiters: statistics.totalLiters,
         totalRefuelings: statistics.totalRefuelings,
@@ -61,6 +63,10 @@ export default function DashboardScreen() {
       style: "currency",
       currency: "BRL",
     });
+  }
+
+  function formatConsumption(value: number | null) {
+    return value !== null ? `${value.toFixed(2)} km/l` : "--";
   }
 
   if (loading && !data) {
@@ -95,12 +101,16 @@ export default function DashboardScreen() {
 
       <View style={styles.grid}>
         <View style={styles.card}>
-          <Text style={styles.cardLabel}>Consumo médio</Text>
+          <Text style={styles.cardLabel}>Consumo médio — Gasolina</Text>
           <Text style={styles.cardValue}>
-            {data?.averageConsumption !== null &&
-            data?.averageConsumption !== undefined
-              ? `${data.averageConsumption.toFixed(2)} km/l`
-              : "--"}
+            {formatConsumption(data?.gasolineConsumption ?? null)}
+          </Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardLabel}>Consumo médio — Etanol</Text>
+          <Text style={styles.cardValue}>
+            {formatConsumption(data?.ethanolConsumption ?? null)}
           </Text>
         </View>
 
