@@ -1,3 +1,4 @@
+
 import { getDatabase } from "../database/database";
 import type { Vehicle } from "../types/vehicle";
 
@@ -38,4 +39,32 @@ export async function getVehicle(): Promise<Vehicle | null> {
     fuelTankCapacity: vehicle.fuel_tank_capacity,
     createdAt: vehicle.created_at,
   };
+}
+
+export async function updateVehicle(
+  id: number,
+  name: string,
+  fuelTankCapacity: number
+): Promise<boolean> {
+  const db = await getDatabase();
+
+  const result = await db.runAsync(
+    `UPDATE vehicles
+     SET name = ?, fuel_tank_capacity = ?
+     WHERE id = ?`,
+    [name, fuelTankCapacity, id]
+  );
+
+  return result.changes > 0;
+}
+
+export async function deleteVehicle(id: number): Promise<boolean> {
+  const db = await getDatabase();
+
+  const result = await db.runAsync(
+    `DELETE FROM vehicles WHERE id = ?`,
+    [id]
+  );
+
+  return result.changes > 0;
 }

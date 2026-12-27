@@ -2,13 +2,14 @@
 import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
+  Pressable,
   RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, router } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { getVehicle } from "../../src/services/vehicleService";
@@ -112,13 +113,18 @@ export default function DashboardScreen() {
           <Text style={styles.vehicleName}>{data?.vehicleName}</Text>
         </View>
 
-        <View style={styles.statusIcon}>
+        <Pressable
+          style={styles.statusIcon}
+          onPress={() => router.push("/veiculo")}
+          accessibilityRole="button"
+          accessibilityLabel="Gerenciar veículo"
+        >
           <MaterialCommunityIcons
-            name="check-circle"
+            name="cog-outline"
             size={20}
-            color={colors.secondary}
+            color={colors.primary}
           />
-        </View>
+        </Pressable>
       </View>
 
       <View style={styles.sectionHeader}>

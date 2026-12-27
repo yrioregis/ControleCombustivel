@@ -58,9 +58,6 @@ export default function RootLayout() {
         return;
       }
 
-      if (vehicle && currentRoute === "veiculo") {
-        router.replace("/(tabs)");
-      }
     } catch (error) {
       console.error("Erro ao verificar veículo:", error);
     }

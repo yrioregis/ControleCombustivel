@@ -2,9 +2,15 @@ import * as SQLite from "expo-sqlite";
 
 const DATABASE_NAME = "controle_combustivel.db";
 
+
 export async function getDatabase() {
-  return await SQLite.openDatabaseAsync(DATABASE_NAME);
+  const db = await SQLite.openDatabaseAsync(DATABASE_NAME);
+
+  await db.execAsync("PRAGMA foreign_keys = ON;");
+
+  return db;
 }
+
 
 export async function initializeDatabase() {
   const db = await getDatabase();
