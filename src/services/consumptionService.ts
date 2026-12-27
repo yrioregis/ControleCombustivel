@@ -1,3 +1,4 @@
+
 import { getRefuelings } from "./refuelingService";
 import { calculateFuelConsumption } from "../utils/fuelCalculations";
 
@@ -5,37 +6,69 @@ export async function getAverageConsumption(): Promise<number | null> {
   const refuelings = await getRefuelings();
 
   const orderedRefuelings = [...refuelings].sort(
-    (a, b) => a.odometer - b.odometer
+    (a, b) => a.odometer - b.odometer || a.id - b.id
   );
 
-  const fullTankRefuelings = orderedRefuelings.filter(
-    (refueling) => refueling.isFullTank
-  );
+  const fullTankIndexes = orderedRefuelings
+    .map((refueling, index) => refueling.isFullTank ? index : -1)
+    .filter((index) => index !== -1);
 
-  if (fullTankRefuelings.length < 2) {
+  if (fullTankIndexes.length < 2) {
     return null;
   }
 
-  const previousFullTank =
-    fullTankRefuelings[fullTankRefuelings.length - 2];
+  let totalDistance = 0;
+  let totalLiters = 0;
 
-  const currentFullTank =
-    fullTankRefuelings[fullTankRefuelings.length - 1];
+  for (let index = 1; index < fullTankIndexes.length; index++) {
+    const previousIndex = fullTankIndexes[index - 1];
+    const currentIndex = fullTankIndexes[index];
 
-  const intermediateRefuelings = orderedRefuelings.filter(
-    (refueling) =>
-      refueling.odometer > previousFullTank.odometer &&
-      refueling.odometer <= currentFullTank.odometer
-  );
+    const previousFullTank = orderedRefuelings[previousIndex];
+    const currentFullTank = orderedRefuelings[currentIndex];
 
-  const totalLiters = intermediateRefuelings.reduce(
-    (total, refueling) => total + refueling.liters,
-    0
-  );
+    const distance =
+      currentFullTank.odometer - previousFullTank.odometer;
 
-  return calculateFuelConsumption(
-    previousFullTank.odometer,
-    currentFullTank.odometer,
-    totalLiters
-  );
+    if (distance <= 0) {
+      continue;
+    }
+
+    const intervalRefuelings = orderedRefuelings.slice(
+      previousIndex + 1,
+      currentIndex + 1
+    );
+
+    const sameFuelType = intervalRefuelings.every(
+      (refueling) => refueling.fuelType === currentFullTank.fuelType
+    );
+
+    if (!sameFuelType) {
+      continue;
+    }
+
+    const intervalLiters = intervalRefuelings.reduce(
+      (total, refueling) => total + refueling.liters,
+      0
+    );
+
+    const consumption = calculateFuelConsumption(
+      previousFullTank.odometer,
+      currentFullTank.odometer,
+      intervalLiters
+    );
+
+    if (consumption === null) {
+      continue;
+    }
+
+    totalDistance += distance;
+    totalLiters += intervalLiters;
+  }
+
+  if (totalLiters <= 0) {
+    return null;
+  }
+
+  return Number((totalDistance / totalLiters).toFixed(2));
 }
