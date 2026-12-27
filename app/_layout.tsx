@@ -1,27 +1,77 @@
 import { useEffect, useState } from "react";
-import { Stack } from "expo-router";
+import { Stack, router, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 import { initializeDatabase } from "../src/database/database";
+import { getVehicle } from "../src/services/vehicleService";
 
 export default function RootLayout() {
   const [databaseReady, setDatabaseReady] = useState(false);
   const [databaseError, setDatabaseError] = useState<string | null>(null);
+  const [vehicleExists, setVehicleExists] = useState<boolean | null>(null);
+
+  const segments = useSegments();
 
   useEffect(() => {
     async function setupDatabase() {
       try {
         await initializeDatabase();
+
+        const vehicle = await getVehicle();
+
+        setVehicleExists(vehicle !== null);
         setDatabaseReady(true);
       } catch (error) {
-        console.error("Erro ao inicializar o banco:", error);
-        setDatabaseError("Não foi possível inicializar o banco de dados.");
+        console.error("Erro ao inicializar o aplicativo:", error);
+        setDatabaseError("Não foi possível inicializar o aplicativo.");
       }
     }
 
     setupDatabase();
   }, []);
+
+  useEffect(() => {
+  if (!databaseReady) {
+    return;
+  }
+
+  let cancelled = false;
+
+  async function checkVehicle() {
+    try {
+      const vehicle = await getVehicle();
+
+      if (cancelled) {
+        return;
+      }
+
+      const currentRoute = segments[0];
+
+      if (!vehicle && currentRoute !== "veiculo") {
+        router.replace("/veiculo");
+        return;
+      }
+
+      if (vehicle && currentRoute === "veiculo") {
+        router.replace("/(tabs)");
+      }
+    } catch (error) {
+      console.error("Erro ao verificar veículo:", error);
+    }
+  }
+
+  checkVehicle();
+
+  return () => {
+    cancelled = true;
+  };
+}, [databaseReady, segments]);
 
   if (databaseError) {
     return (
@@ -31,7 +81,7 @@ export default function RootLayout() {
     );
   }
 
-  if (!databaseReady) {
+  if (!databaseReady || vehicleExists === null) {
     return (
       <View style={styles.container}>
         <ActivityIndicator size="large" color="#14532D" />
