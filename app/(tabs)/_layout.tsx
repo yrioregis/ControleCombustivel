@@ -3,6 +3,8 @@ import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
+import { colors } from "../../src/styles/theme";
+
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
 
@@ -10,11 +12,11 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: "#14532D",
-        tabBarInactiveTintColor: "#64748B",
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {
-          backgroundColor: "#FFFFFF",
-          borderTopColor: "#E2E8F0",
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
           height: 64 + insets.bottom,
           paddingTop: 8,
           paddingBottom: Math.max(insets.bottom, 8),
@@ -30,11 +32,11 @@ export default function TabLayout() {
         options={{
           title: "Início",
           tabBarLabel: "Início",
-          tabBarIcon: ({ focused, size }) => (
+          tabBarIcon: ({ size, focused }) => (
             <MaterialCommunityIcons
               name="view-dashboard-outline"
               size={size}
-              color={focused ? "#14532D" : "#64748B"}
+              color={focused ? colors.primary : colors.textSecondary}
             />
           ),
         }}
@@ -45,11 +47,11 @@ export default function TabLayout() {
         options={{
           title: "Abastecimentos",
           tabBarLabel: "Abastecer",
-          tabBarIcon: ({ focused, size }) => (
+          tabBarIcon: ({ size, focused }) => (
             <MaterialCommunityIcons
               name="gas-station-outline"
               size={size}
-              color={focused ? "#14532D" : "#64748B"}
+              color={focused ? colors.primary : colors.textSecondary}
             />
           ),
         }}
@@ -60,11 +62,11 @@ export default function TabLayout() {
         options={{
           title: "Histórico",
           tabBarLabel: "Histórico",
-          tabBarIcon: ({ focused, size }) => (
+          tabBarIcon: ({ size, focused }) => (
             <MaterialCommunityIcons
               name="history"
               size={size}
-              color={focused ? "#14532D" : "#64748B"}
+              color={focused ? colors.primary : colors.textSecondary}
             />
           ),
         }}
@@ -75,11 +77,11 @@ export default function TabLayout() {
         options={{
           title: "Relatórios",
           tabBarLabel: "Relatórios",
-          tabBarIcon: ({ focused, size }) => (
+          tabBarIcon: ({ size, focused }) => (
             <MaterialCommunityIcons
               name="chart-box-outline"
               size={size}
-              color={focused ? "#14532D" : "#64748B"}
+              color={focused ? colors.primary : colors.textSecondary}
             />
           ),
         }}

@@ -139,10 +139,20 @@ export default function HistoricoScreen() {
       }
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Histórico</Text>
-        <Text style={styles.subtitle}>
-          Consulte todos os abastecimentos registrados.
-        </Text>
+        <View style={styles.headerIcon}>
+          <MaterialCommunityIcons
+            name="history"
+            size={28}
+            color={colors.surface}
+          />
+        </View>
+
+        <View style={styles.headerText}>
+          <Text style={styles.title}>Histórico</Text>
+          <Text style={styles.subtitle}>
+            Consulte seus abastecimentos registrados.
+          </Text>
+        </View>
       </View>
 
       <View style={styles.summaryCard}>
@@ -354,42 +364,71 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   header: {
-    marginBottom: spacing.lg,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    marginBottom: spacing.xl,
+    gap: spacing.md,
   },
+
+  headerIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: borderRadius.lg,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  headerText: {
+    flex: 1,
+  },
+
   title: {
     fontSize: typography.title,
     fontWeight: "700",
-    color: colors.primaryDark,
+    color: colors.surface,
   },
+
   subtitle: {
-    fontSize: typography.body,
-    color: colors.textSecondary,
-    marginTop: spacing.sm,
+    fontSize: typography.caption,
+    color: "#E3F1FC",
+    marginTop: spacing.xs,
+    lineHeight: 18,
   },
   summaryCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.primaryLight,
+    backgroundColor: colors.surface,
     padding: spacing.lg,
     borderRadius: borderRadius.xl,
     marginBottom: spacing.xl,
     gap: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
+
   summaryIcon: {
-    width: 46,
-    height: 46,
-    borderRadius: borderRadius.md,
-    backgroundColor: colors.surface,
+    width: 48,
+    height: 48,
+    borderRadius: borderRadius.lg,
+    backgroundColor: colors.primaryLight,
     justifyContent: "center",
     alignItems: "center",
   },
+
   summaryContent: {
     flex: 1,
   },
+
   summaryLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
+    fontWeight: "600",
   },
+
   summaryValue: {
     fontSize: typography.value,
     fontWeight: "700",
@@ -397,7 +436,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   list: {
-    gap: spacing.md,
+    gap: spacing.lg,
   },
   card: {
     backgroundColor: colors.surface,
@@ -410,12 +449,19 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    gap: spacing.sm,
+    gap: spacing.md,
   },
+  fuelHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    flex: 1,
+    gap: spacing.md,
+  },
+
   deleteButton: {
     width: 38,
     height: 38,
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
     backgroundColor: "#FEE2E2",
     alignItems: "center",
     justifyContent: "center",
@@ -426,9 +472,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: spacing.sm,
-    padding: spacing.md,
+    minHeight: 50,
+    paddingHorizontal: spacing.lg,
     marginBottom: spacing.lg,
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
     borderWidth: 1,
     borderColor: "#FECACA",
     backgroundColor: "#FEF2F2",
@@ -437,29 +484,26 @@ const styles = StyleSheet.create({
   deleteAllButtonText: {
     color: colors.error,
     fontSize: typography.body,
-    fontWeight: "600",
+    fontWeight: "700",
   },
-  fuelHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    flex: 1,
-    gap: spacing.md,
-  },
+
   fuelIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: borderRadius.md,
+    width: 46,
+    height: 46,
+    borderRadius: borderRadius.lg,
     justifyContent: "center",
     alignItems: "center",
+  },
+
+  fuelInfo: {
+    flex: 1,
+    gap: spacing.xs,
   },
   gasolineIcon: {
     backgroundColor: colors.primaryLight,
   },
   ethanolIcon: {
     backgroundColor: "#CCFBF1",
-  },
-  fuelInfo: {
-    flex: 1,
   },
   fuelType: {
     fontSize: typography.body,
@@ -500,77 +544,91 @@ const styles = StyleSheet.create({
   detailsGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    rowGap: spacing.lg,
+    rowGap: spacing.xl,
+    columnGap: spacing.sm,
   },
+
   detail: {
-    width: "50%",
+    width: "48%",
   },
+
   detailLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
+    fontWeight: "500",
   },
+
   detailValue: {
     fontSize: typography.body,
     fontWeight: "600",
     color: colors.textPrimary,
     marginTop: spacing.xs,
   },
+
   totalValue: {
-    fontSize: typography.body,
+    fontSize: typography.subtitle,
     fontWeight: "700",
     color: colors.primaryDark,
     marginTop: spacing.xs,
   },
   notesContainer: {
-    marginTop: spacing.lg,
-    padding: spacing.md,
+    marginTop: spacing.xl,
+    padding: spacing.lg,
     backgroundColor: colors.background,
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
+
   notesHeading: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.xs,
+    gap: spacing.sm,
   },
+
   notesLabel: {
     fontSize: typography.caption,
-    fontWeight: "600",
+    fontWeight: "700",
     color: colors.textSecondary,
   },
+
   notesText: {
     fontSize: typography.body,
     color: colors.textPrimary,
-    marginTop: spacing.sm,
-    lineHeight: 20,
+    marginTop: spacing.md,
+    lineHeight: 21,
   },
   emptyCard: {
     backgroundColor: colors.surface,
-    padding: spacing.xl,
+    padding: spacing.xxl,
     borderRadius: borderRadius.xl,
     alignItems: "center",
     borderWidth: 1,
     borderColor: colors.border,
   },
+
   emptyIcon: {
-    width: 64,
-    height: 64,
+    width: 72,
+    height: 72,
     borderRadius: borderRadius.pill,
     backgroundColor: colors.primaryLight,
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: spacing.lg,
+    marginBottom: spacing.xl,
   },
+
   emptyTitle: {
-    fontSize: typography.body,
+    fontSize: typography.subtitle,
     fontWeight: "700",
     color: colors.textPrimary,
     textAlign: "center",
   },
+
   emptyText: {
-    fontSize: typography.caption,
+    fontSize: typography.body,
     color: colors.textSecondary,
     textAlign: "center",
-    marginTop: spacing.sm,
-    lineHeight: 20,
+    marginTop: spacing.md,
+    lineHeight: 22,
   },
 });

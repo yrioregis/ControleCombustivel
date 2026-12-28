@@ -116,12 +116,16 @@ export default function VehicleScreen() {
       } else {
         await createVehicle(name.trim(), capacity);
 
-        Alert.alert("Sucesso", "Veículo cadastrado com sucesso.", [
-          {
-            text: "Continuar",
-            onPress: () => router.replace("/(tabs)"),
-          },
-        ]);
+        if (Platform.OS === "web") {
+          router.replace("/(tabs)");
+        } else {
+          Alert.alert("Sucesso", "Veículo cadastrado com sucesso.", [
+            {
+              text: "Continuar",
+              onPress: () => router.replace("/(tabs)"),
+            },
+          ]);
+        }
       }
     } catch (error) {
       console.error("Erro ao salvar veículo:", error);
@@ -197,39 +201,43 @@ export default function VehicleScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.header}>
-          {isEditing && (
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => router.back()}
-              activeOpacity={0.7}
-            >
-              <MaterialCommunityIcons
-                name="arrow-left"
-                size={22}
-                color={colors.textPrimary}
-              />
-            </TouchableOpacity>
-          )}
+      <View style={styles.header}>
+        {isEditing && (
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => router.back()}
+            activeOpacity={0.7}
+          >
+            <MaterialCommunityIcons
+              name="arrow-left"
+              size={22}
+              color={colors.surface}
+            />
+          </TouchableOpacity>
+        )}
 
+        <View style={styles.headerContent}>
           <View style={styles.headerIcon}>
             <MaterialCommunityIcons
               name="car-cog"
-              size={30}
-              color={colors.primary}
+              size={32}
+              color={colors.surface}
             />
           </View>
 
-          <Text style={styles.title}>
-            {isEditing ? "Meu veículo" : "Cadastre seu veículo"}
-          </Text>
+          <View style={styles.headerText}>
+            <Text style={styles.title}>
+              {isEditing ? "Meu veículo" : "Cadastre seu veículo"}
+            </Text>
 
-          <Text style={styles.subtitle}>
-            {isEditing
-              ? "Consulte e atualize as informações do seu veículo."
-              : "Informe os dados do veículo para começar a acompanhar seu consumo."}
-          </Text>
+            <Text style={styles.subtitle}>
+              {isEditing
+                ? "Consulte e atualize as informações do seu veículo."
+                : "Cadastre seu veículo para acompanhar consumo, autonomia e gastos."}
+            </Text>
+          </View>
         </View>
+      </View>
 
         {isEditing && (
           <View style={styles.vehicleCard}>
@@ -386,41 +394,53 @@ const styles = StyleSheet.create({
     fontSize: typography.body,
   },
   header: {
-    alignItems: "center",
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.xl,
+    padding: spacing.xl,
     marginBottom: spacing.xl,
   },
+
+  headerContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.lg,
+  },
+
   backButton: {
     alignSelf: "flex-start",
-    width: 42,
-    height: 42,
+    width: 40,
+    height: 40,
     borderRadius: borderRadius.md,
-    backgroundColor: colors.surface,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: spacing.lg,
-  },
-  headerIcon: {
-    width: 64,
-    height: 64,
-    borderRadius: borderRadius.lg,
-    backgroundColor: colors.primaryLight,
+    backgroundColor: "rgba(255,255,255,0.15)",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: spacing.md,
   },
+
+  headerIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: borderRadius.lg,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  headerText: {
+    flex: 1,
+  },
+
   title: {
     fontSize: typography.title,
     fontWeight: "700",
-    color: colors.textPrimary,
-    textAlign: "center",
+    color: colors.surface,
   },
+
   subtitle: {
     fontSize: typography.body,
-    color: colors.textSecondary,
-    textAlign: "center",
+    color: "#E3F1FC",
     lineHeight: 21,
-    marginTop: spacing.sm,
-    maxWidth: 320,
+    marginTop: spacing.xs,
   },
   vehicleCard: {
     flexDirection: "row",
@@ -463,29 +483,36 @@ const styles = StyleSheet.create({
   },
   formCard: {
     backgroundColor: colors.surface,
-    borderRadius: borderRadius.lg,
-    padding: spacing.lg,
+    borderRadius: borderRadius.xl,
+    padding: spacing.xl,
     borderWidth: 1,
     borderColor: colors.border,
   },
+
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
+    paddingBottom: spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
+
   sectionTitle: {
     fontSize: typography.subtitle,
     fontWeight: "700",
     color: colors.textPrimary,
     marginLeft: spacing.sm,
   },
+
   label: {
     fontSize: typography.body,
     fontWeight: "600",
     color: colors.textPrimary,
-    marginTop: spacing.md,
+    marginTop: spacing.lg,
     marginBottom: spacing.sm,
   },
+
   input: {
     height: 52,
     borderWidth: 1,
@@ -496,6 +523,7 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
     backgroundColor: colors.background,
   },
+
   inputContainer: {
     height: 52,
     flexDirection: "row",
@@ -529,49 +557,59 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   button: {
-    height: 52,
+    height: 54,
     backgroundColor: colors.primary,
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     marginTop: spacing.xl,
     gap: spacing.sm,
   },
+
   buttonDisabled: {
     opacity: 0.6,
   },
+
   buttonText: {
     color: colors.surface,
     fontSize: 15,
     fontWeight: "700",
+    letterSpacing: 0.2,
   },
+
   warningContainer: {
     flexDirection: "row",
     alignItems: "flex-start",
     backgroundColor: colors.primaryLight,
     borderRadius: borderRadius.md,
-    padding: spacing.md,
-    marginTop: spacing.md,
+    padding: spacing.lg,
+    marginTop: spacing.lg,
+    borderWidth: 1,
+    borderColor: "#C5DFF3",
   },
+
   warningText: {
     flex: 1,
     fontSize: typography.caption,
     color: colors.textPrimary,
     marginLeft: spacing.sm,
-    lineHeight: 18,
+    lineHeight: 19,
   },
+
   deleteButton: {
     height: 52,
     borderWidth: 1,
     borderColor: colors.error,
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     marginTop: spacing.lg,
     gap: spacing.sm,
+    backgroundColor: colors.surface,
   },
+
   deleteButtonText: {
     color: colors.error,
     fontSize: 15,

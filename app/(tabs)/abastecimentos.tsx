@@ -230,19 +230,31 @@ export default function AbastecimentosScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
-          <Text style={styles.title}>Novo abastecimento</Text>
-          <Text style={styles.subtitle}>
-            Informe os dados para registrar seu abastecimento.
-          </Text>
+          <View style={styles.headerIcon}>
+            <MaterialCommunityIcons
+              name="gas-station"
+              size={28}
+              color={colors.surface}
+            />
+          </View>
+
+          <View style={styles.headerText}>
+            <Text style={styles.title}>Novo abastecimento</Text>
+            <Text style={styles.subtitle}>
+              Registre os dados do seu abastecimento.
+            </Text>
+          </View>
         </View>
 
         {lastOdometer !== null && (
           <View style={styles.lastOdometerCard}>
-            <MaterialCommunityIcons
-              name="speedometer"
-              size={22}
-              color={colors.primary}
-            />
+            <View style={styles.lastOdometerIcon}>
+              <MaterialCommunityIcons
+                name="speedometer"
+                size={22}
+                color={colors.primary}
+              />
+            </View>
             <View style={styles.lastOdometerContent}>
               <Text style={styles.lastOdometerLabel}>
                 Última quilometragem
@@ -522,57 +534,93 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   header: {
-    marginBottom: spacing.lg,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    marginBottom: spacing.xl,
+    gap: spacing.md,
+  },
+  headerIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: borderRadius.lg,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  headerText: {
+    flex: 1,
   },
   title: {
     fontSize: typography.title,
     fontWeight: "700",
-    color: colors.primaryDark,
+    color: colors.surface,
   },
   subtitle: {
-    fontSize: typography.body,
-    color: colors.textSecondary,
-    marginTop: spacing.sm,
+    fontSize: typography.caption,
+    color: "#E3F1FC",
+    marginTop: spacing.xs,
+    lineHeight: 18,
   },
   lastOdometerCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.primaryLight,
-    borderRadius: borderRadius.md,
-    padding: spacing.md,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
     gap: spacing.md,
     marginBottom: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
+
   lastOdometerContent: {
     flex: 1,
   },
+
   lastOdometerLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
+    fontWeight: "600",
   },
+
   lastOdometerValue: {
-    fontSize: typography.body,
+    fontSize: typography.subtitle,
     fontWeight: "700",
     color: colors.primaryDark,
     marginTop: spacing.xs,
   },
+  lastOdometerIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
   sectionCard: {
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
-    padding: spacing.lg,
+    padding: spacing.xl,
     borderWidth: 1,
     borderColor: colors.border,
     marginBottom: spacing.md,
   },
+
   sectionHeading: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.sm,
-    marginBottom: spacing.sm,
+    gap: spacing.md,
+    marginBottom: spacing.lg,
   },
+
   sectionIcon: {
-    width: 36,
-    height: 36,
+    width: 42,
+    height: 42,
     borderRadius: borderRadius.md,
     backgroundColor: colors.primaryLight,
     justifyContent: "center",
@@ -597,13 +645,13 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   input: {
-    minHeight: 50,
+    minHeight: 52,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: borderRadius.md,
-    paddingHorizontal: spacing.md,
-    fontSize: 16,
-    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.lg,
+    fontSize: typography.body,
+    backgroundColor: colors.background,
     color: colors.textPrimary,
   },
   fuelOptions: {
@@ -612,20 +660,22 @@ const styles = StyleSheet.create({
   },
   fuelOption: {
     flex: 1,
-    minHeight: 54,
+    minHeight: 58,
     flexDirection: "row",
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: colors.surface,
+    backgroundColor: colors.background,
     gap: spacing.sm,
     paddingHorizontal: spacing.sm,
   },
+
   fuelOptionActive: {
     borderColor: colors.primary,
     backgroundColor: colors.primaryLight,
+    borderWidth: 1.5,
   },
   fuelOptionText: {
     fontSize: typography.body,
@@ -639,51 +689,56 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: colors.primaryLight,
-    padding: spacing.lg,
-    borderRadius: borderRadius.md,
+    backgroundColor: colors.primary,
+    padding: spacing.xl,
+    borderRadius: borderRadius.lg,
     marginTop: spacing.xl,
-    gap: spacing.sm,
+    gap: spacing.md,
   },
+
   totalLabel: {
     fontSize: typography.body,
     fontWeight: "700",
-    color: colors.primaryDark,
+    color: colors.surface,
   },
+
   totalDescription: {
     fontSize: typography.caption,
-    color: colors.textSecondary,
+    color: "#E3F1FC",
     marginTop: spacing.xs,
   },
+
   totalValue: {
     fontSize: 22,
     fontWeight: "700",
-    color: colors.primaryDark,
+    color: colors.surface,
   },
   switchRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingVertical: spacing.sm,
+    paddingVertical: spacing.md,
   },
+
   switchContent: {
     flex: 1,
   },
+
   switchDescription: {
     fontSize: typography.caption,
     color: colors.textSecondary,
     marginTop: spacing.xs,
   },
   notesInput: {
-    minHeight: 90,
+    minHeight: 110,
     textAlignVertical: "top",
     paddingTop: spacing.md,
   },
   button: {
-    minHeight: 54,
+    minHeight: 58,
     flexDirection: "row",
     backgroundColor: colors.primary,
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
     justifyContent: "center",
     alignItems: "center",
     marginTop: spacing.md,
@@ -698,12 +753,12 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   datePickerButton: {
-    minHeight: 52,
+    minHeight: 54,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: borderRadius.md,
-    backgroundColor: colors.surface,
-    paddingHorizontal: spacing.md,
+    backgroundColor: colors.background,
+    paddingHorizontal: spacing.lg,
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.md,
@@ -713,5 +768,6 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.textPrimary,
     fontSize: typography.body,
+    fontWeight: "600",
   },
 });

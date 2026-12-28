@@ -2,6 +2,7 @@
 import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
+  Image,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -101,16 +102,19 @@ export default function DashboardScreen() {
     >
       <View style={styles.header}>
         <View style={styles.headerIcon}>
-          <MaterialCommunityIcons
-            name="car-outline"
-            size={26}
-            color={colors.primary}
+          <Image
+            source={require("../../assets/icon.png")}
+            style={styles.appIcon}
+            resizeMode="contain"
           />
         </View>
 
         <View style={styles.headerText}>
           <Text style={styles.greeting}>Abastecí</Text>
-          <Text style={styles.vehicleName}>{data?.vehicleName}</Text>
+
+          <View style={styles.vehicleBadge}>
+            <Text style={styles.vehicleName}>{data?.vehicleName}</Text>
+          </View>
         </View>
 
         <Pressable
@@ -121,8 +125,8 @@ export default function DashboardScreen() {
         >
           <MaterialCommunityIcons
             name="cog-outline"
-            size={20}
-            color={colors.primary}
+            size={22}
+            color={colors.surface}
           />
         </Pressable>
       </View>
@@ -156,7 +160,7 @@ export default function DashboardScreen() {
             <View style={styles.fuelIconGasoline}>
               <MaterialCommunityIcons
                 name="gas-station"
-                size={20}
+                size={18}
                 color={colors.primary}
               />
             </View>
@@ -166,15 +170,13 @@ export default function DashboardScreen() {
             <Text style={styles.consumptionValue}>
               {formatConsumption(data?.gasolineConsumption ?? null)}
             </Text>
-
-            <Text style={styles.unitLabel}>km/l</Text>
           </View>
 
           <View style={styles.fuelCard}>
             <View style={styles.fuelIconEthanol}>
               <MaterialCommunityIcons
                 name="leaf"
-                size={20}
+                size={18}
                 color={colors.secondary}
               />
             </View>
@@ -184,8 +186,6 @@ export default function DashboardScreen() {
             <Text style={styles.consumptionValue}>
               {formatConsumption(data?.ethanolConsumption ?? null)}
             </Text>
-
-            <Text style={styles.unitLabel}>km/l</Text>
           </View>
         </View>
       </View>
@@ -194,20 +194,18 @@ export default function DashboardScreen() {
         <View style={styles.expenseIcon}>
           <MaterialCommunityIcons
             name="wallet-outline"
-            size={22}
-            color={colors.primary}
+            size={26}
+            color={colors.surface}
           />
         </View>
 
-        <Text style={styles.expenseLabel}>Total gasto</Text>
+        <View style={styles.expenseContent}>
+          <Text style={styles.expenseLabel}>Total Gasto</Text>
 
-        <Text style={styles.expenseValue}>
-          {formatCurrency(data?.totalCost ?? 0)}
-        </Text>
-
-        <Text style={styles.expenseDescription}>
-          Valor acumulado em abastecimentos
-        </Text>
+          <Text style={styles.expenseValue}>
+            {formatCurrency(data?.totalCost ?? 0)}
+          </Text>
+        </View>
       </View>
 
       <View style={styles.statisticsGrid}>
@@ -220,11 +218,13 @@ export default function DashboardScreen() {
             />
           </View>
 
-          <Text style={styles.statisticLabel}>Litros abastecidos</Text>
+          <View style={styles.statisticContent}>
+            <Text style={styles.statisticLabel}>Litros abastecidos</Text>
 
-          <Text style={styles.statisticValue}>
-            {(data?.totalLiters ?? 0).toFixed(2)} L
-          </Text>
+            <Text style={styles.statisticValue}>
+              {(data?.totalLiters ?? 0).toFixed(2)} L
+            </Text>
+          </View>
         </View>
 
         <View style={styles.statisticCard}>
@@ -236,11 +236,12 @@ export default function DashboardScreen() {
             />
           </View>
 
-          <Text style={styles.statisticLabel}>Abastecimentos</Text>
-
-          <Text style={styles.statisticValue}>
-            {data?.totalRefuelings ?? 0}
-          </Text>
+          <View style={styles.statisticContent}>
+            <Text style={styles.statisticLabel}>Abastecimentos</Text>
+            <Text style={styles.statisticValue}>
+              {data?.totalRefuelings ?? 0}
+            </Text>
+          </View>
         </View>
       </View>
 
@@ -290,35 +291,57 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
     marginBottom: spacing.xxl,
     gap: spacing.md,
   },
+
   headerIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: borderRadius.md,
-    backgroundColor: colors.primaryLight,
+    width: 52,
+    height: 52,
+    borderRadius: borderRadius.lg,
     justifyContent: "center",
     alignItems: "center",
+    overflow: "hidden",
   },
+
+  appIcon: {
+    width: 60,
+    height: 60,
+  },
+
   headerText: {
     flex: 1,
   },
+
   greeting: {
     fontSize: typography.title,
     fontWeight: "700",
-    color: colors.primaryDark,
+    color: colors.surface,
   },
-  vehicleName: {
-    fontSize: typography.body,
-    color: colors.textSecondary,
+
+  vehicleBadge: {
+    alignSelf: "flex-start",
+    backgroundColor: "#E2E8F0",
+    borderRadius: borderRadius.pill,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
     marginTop: spacing.xs,
   },
+
+  vehicleName: {
+    fontSize: typography.caption,
+    color: colors.primaryDark,
+    fontWeight: "600",
+  },
+
   statusIcon: {
-    width: 36,
-    height: 36,
+    width: 40,
+    height: 40,
     borderRadius: borderRadius.pill,
-    backgroundColor: "#CCFBF1",
+    backgroundColor: "rgba(255,255,255,0.15)",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -356,132 +379,155 @@ const styles = StyleSheet.create({
   consumptionCard: {
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
-    padding: spacing.lg,
+    padding: spacing.xl,
     borderWidth: 1,
     borderColor: colors.border,
     marginBottom: spacing.md,
   },
+
   cardHeading: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
-    marginBottom: spacing.lg,
+    marginBottom: spacing.xl,
   },
+
   headingIcon: {
-    width: 36,
-    height: 36,
+    width: 40,
+    height: 40,
     borderRadius: borderRadius.md,
     backgroundColor: colors.primaryLight,
     justifyContent: "center",
     alignItems: "center",
   },
+
   cardTitle: {
     fontSize: typography.body,
     fontWeight: "700",
     color: colors.textPrimary,
   },
+
   consumptionGrid: {
     flexDirection: "row",
     gap: spacing.md,
   },
+
   fuelCard: {
     flex: 1,
     backgroundColor: colors.background,
     borderRadius: borderRadius.lg,
-    padding: spacing.md,
+    padding: spacing.lg,
     alignItems: "flex-start",
+    borderWidth: 1,
+    borderColor: colors.border,
   },
+
   fuelIconGasoline: {
-    width: 36,
-    height: 36,
+    width: 40,
+    height: 40,
     borderRadius: borderRadius.md,
     backgroundColor: colors.primaryLight,
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: spacing.sm,
+    marginBottom: spacing.md,
   },
+
   fuelIconEthanol: {
-    width: 36,
-    height: 36,
+    width: 40,
+    height: 40,
     borderRadius: borderRadius.md,
     backgroundColor: "#CCFBF1",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: spacing.sm,
+    marginBottom: spacing.md,
   },
+
   fuelLabel: {
     fontSize: typography.body,
     color: colors.textSecondary,
+    fontWeight: "600",
     marginBottom: spacing.sm,
   },
+
   consumptionValue: {
     fontSize: typography.value,
     fontWeight: "700",
     color: colors.primaryDark,
   },
-  unitLabel: {
-    fontSize: typography.caption,
-    color: colors.textSecondary,
-    marginTop: spacing.xs,
-  },
   expenseCard: {
-    backgroundColor: colors.primaryLight,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.primary,
     borderRadius: borderRadius.xl,
-    padding: spacing.lg,
+    padding: spacing.xl,
     marginBottom: spacing.md,
+    gap: spacing.lg,
   },
+
   expenseIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: borderRadius.md,
-    backgroundColor: colors.surface,
+    width: 56,
+    height: 56,
+    borderRadius: borderRadius.lg,
+    backgroundColor: "rgba(255,255,255,0.15)",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: spacing.md,
   },
+
+  expenseContent: {
+    flex: 1,
+  },
+
   expenseLabel: {
     fontSize: typography.body,
-    color: colors.primaryDark,
+    color: "#E3F1FC",
     fontWeight: "600",
   },
+
   expenseValue: {
-    fontSize: 30,
+    fontSize: 28,
     fontWeight: "700",
-    color: colors.primaryDark,
+    color: colors.surface,
     marginTop: spacing.xs,
   },
-  expenseDescription: {
-    fontSize: typography.caption,
-    color: colors.textSecondary,
-    marginTop: spacing.sm,
-  },
+
   statisticsGrid: {
     flexDirection: "row",
     gap: spacing.md,
     marginBottom: spacing.md,
   },
+
   statisticCard: {
+    flexDirection: "row",
+    alignItems: "center",
     flex: 1,
     backgroundColor: colors.surface,
-    borderRadius: borderRadius.lg,
+    borderRadius: borderRadius.xl,
     padding: spacing.lg,
     borderWidth: 1,
     borderColor: colors.border,
+    gap: spacing.md,
   },
+
   statisticIcon: {
-    width: 36,
-    height: 36,
+    width: 42,
+    height: 42,
     borderRadius: borderRadius.md,
     backgroundColor: colors.primaryLight,
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: spacing.md,
   },
+
+  statisticContent: {
+    flex: 1,
+  },
+
   statisticLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
+    fontWeight: "600",
     marginBottom: spacing.sm,
   },
+
   statisticValue: {
     fontSize: typography.subtitle,
     fontWeight: "700",
@@ -490,30 +536,34 @@ const styles = StyleSheet.create({
   infoCard: {
     flexDirection: "row",
     backgroundColor: colors.surface,
-    borderRadius: borderRadius.lg,
-    padding: spacing.lg,
+    borderRadius: borderRadius.xl,
+    padding: spacing.xl,
     borderWidth: 1,
     borderColor: colors.border,
-    gap: spacing.md,
+    gap: spacing.lg,
     marginTop: spacing.md,
   },
+
   infoIcon: {
-    width: 36,
-    height: 36,
+    width: 42,
+    height: 42,
     borderRadius: borderRadius.md,
     backgroundColor: colors.primaryLight,
     justifyContent: "center",
     alignItems: "center",
   },
+
   infoContent: {
     flex: 1,
   },
+
   infoTitle: {
     fontSize: typography.body,
     fontWeight: "700",
     color: colors.primaryDark,
     marginBottom: spacing.sm,
   },
+
   infoText: {
     fontSize: typography.caption,
     lineHeight: 20,

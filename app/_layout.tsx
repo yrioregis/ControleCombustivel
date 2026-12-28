@@ -3,6 +3,7 @@ import { Stack, router, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import {
   ActivityIndicator,
+  Image,
   StyleSheet,
   Text,
   View,
@@ -79,13 +80,16 @@ export default function RootLayout() {
   }
 
   if (!databaseReady || vehicleExists === null) {
-    return (
-      <View style={styles.container}>
-        <ActivityIndicator size="large" color="#14532D" />
-        <Text style={styles.loading}>Inicializando aplicativo...</Text>
-      </View>
-    );
-  }
+  return (
+    <View style={styles.splashContainer}>
+      <Image
+        source={require("../assets/splash-icon.png")}
+        style={styles.splashLogo}
+        resizeMode="contain"
+      />
+    </View>
+  );
+}
 
   return (
     <>
@@ -112,5 +116,16 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: "#B91C1C",
     textAlign: "center",
+  },
+  splashContainer: {
+    flex: 1,
+    backgroundColor: "#005A9E",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  splashLogo: {
+    width: 220,
+    height: 220,
   },
 });

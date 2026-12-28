@@ -170,10 +170,20 @@ export default function RelatoriosScreen() {
       }
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Relatórios</Text>
-        <Text style={styles.subtitle}>
-          Analise o consumo e os gastos com combustível.
-        </Text>
+        <View style={styles.headerIcon}>
+          <MaterialCommunityIcons
+            name="chart-box-outline"
+            size={28}
+            color={colors.surface}
+          />
+        </View>
+
+        <View style={styles.headerText}>
+          <Text style={styles.title}>Relatórios</Text>
+          <Text style={styles.subtitle}>
+            Analise o consumo e os gastos com combustível.
+          </Text>
+        </View>
       </View>
 
       <View style={styles.sectionHeading}>
@@ -341,7 +351,7 @@ export default function RelatoriosScreen() {
           <View style={styles.gasolineIcon}>
             <MaterialCommunityIcons
               name="gas-station"
-              size={21}
+              size={23}
               color={colors.primary}
             />
           </View>
@@ -355,7 +365,7 @@ export default function RelatoriosScreen() {
           <View style={styles.ethanolIcon}>
             <MaterialCommunityIcons
               name="leaf"
-              size={21}
+              size={23}
               color={colors.secondary}
             />
           </View>
@@ -388,7 +398,7 @@ export default function RelatoriosScreen() {
           <MaterialCommunityIcons
             name="receipt-text-outline"
             size={17}
-            color={colors.primaryDark}
+            color={colors.surface}
           />
           <Text style={styles.totalDescription}>
             {totalRefuelings} abastecimentos no período
@@ -401,7 +411,7 @@ export default function RelatoriosScreen() {
           <View style={styles.gasolineIcon}>
             <MaterialCommunityIcons
               name="gas-station"
-              size={21}
+              size={23}
               color={colors.primary}
             />
           </View>
@@ -443,7 +453,7 @@ export default function RelatoriosScreen() {
           <View style={styles.ethanolIcon}>
             <MaterialCommunityIcons
               name="leaf"
-              size={21}
+              size={23}
               color={colors.secondary}
             />
           </View>
@@ -505,17 +515,39 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   header: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
     marginBottom: spacing.xl,
+    gap: spacing.md,
   },
+
+  headerIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: borderRadius.lg,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  headerText: {
+    flex: 1,
+  },
+
   title: {
     fontSize: typography.title,
     fontWeight: "700",
-    color: colors.primaryDark,
+    color: colors.surface,
   },
+
   subtitle: {
-    fontSize: typography.body,
-    color: colors.textSecondary,
-    marginTop: spacing.sm,
+    fontSize: typography.caption,
+    color: "#E3F1FC",
+    marginTop: spacing.xs,
+    lineHeight: 18,
   },
   sectionHeading: {
     flexDirection: "row",
@@ -541,22 +573,27 @@ const styles = StyleSheet.create({
   sectionDescription: {
     fontSize: typography.caption,
     color: colors.textSecondary,
-    lineHeight: 19,
+    lineHeight: 20,
     marginBottom: spacing.md,
   },
   filterContainer: {
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
-    padding: spacing.lg,
+    padding: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
   },
+
   periodOptions: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: spacing.sm,
   },
+
   periodButton: {
+    minHeight: 44,
+    justifyContent: "center",
+    alignItems: "center",
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
     borderRadius: borderRadius.md,
@@ -564,79 +601,102 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
+
   periodButtonActive: {
     backgroundColor: colors.primary,
     borderColor: colors.primary,
   },
+
   periodButtonText: {
     fontSize: typography.caption,
     fontWeight: "600",
     color: colors.textSecondary,
   },
+
   periodButtonTextActive: {
     color: colors.surface,
+    fontWeight: "700",
   },
   selectionContainer: {
-    marginTop: spacing.lg,
+    marginTop: spacing.xl,
+    paddingTop: spacing.lg,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
   },
+
   filterLabel: {
     fontSize: typography.caption,
-    fontWeight: "600",
+    fontWeight: "700",
     color: colors.textSecondary,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.md,
   },
+
   monthOptions: {
     gap: spacing.sm,
-    paddingBottom: spacing.sm,
+    paddingBottom: spacing.md,
   },
+
   monthButton: {
-    minWidth: 48,
+    minWidth: 52,
+    minHeight: 42,
     alignItems: "center",
-    paddingVertical: spacing.sm,
+    justifyContent: "center",
     paddingHorizontal: spacing.md,
     borderRadius: borderRadius.md,
     backgroundColor: colors.background,
     borderWidth: 1,
     borderColor: colors.border,
   },
+
   monthButtonActive: {
     backgroundColor: colors.primaryLight,
     borderColor: colors.primary,
   },
+
   monthButtonText: {
     fontSize: typography.caption,
     fontWeight: "600",
     color: colors.textSecondary,
   },
+
   monthButtonTextActive: {
     color: colors.primaryDark,
+    fontWeight: "700",
   },
+
   yearSelector: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: spacing.xl,
+    marginTop: spacing.xs,
   },
+
   yearButton: {
-    width: 42,
-    height: 42,
+    width: 46,
+    height: 46,
     borderRadius: borderRadius.md,
-    backgroundColor: colors.background,
+    backgroundColor: colors.primaryLight,
     alignItems: "center",
     justifyContent: "center",
   },
+
   yearButtonDisabled: {
     opacity: 0.35,
   },
+
   yearButtonText: {
     fontSize: 24,
-    fontWeight: "600",
+    fontWeight: "700",
     color: colors.primary,
   },
+
   selectedYear: {
+    minWidth: 72,
+    textAlign: "center",
     fontSize: typography.subtitle,
     fontWeight: "700",
-    color: colors.textPrimary,
+    color: colors.primaryDark,
   },
   periodDescription: {
     flexDirection: "row",
@@ -653,112 +713,134 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: spacing.md,
   },
+
   consumptionCard: {
     flex: 1,
     backgroundColor: colors.surface,
-    borderRadius: borderRadius.lg,
-    padding: spacing.md,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
     borderWidth: 1,
     borderColor: colors.border,
   },
+
   gasolineIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: borderRadius.md,
+    width: 44,
+    height: 44,
+    borderRadius: borderRadius.lg,
     backgroundColor: colors.primaryLight,
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: spacing.sm,
+    marginBottom: spacing.md,
   },
+
   ethanolIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: borderRadius.md,
+    width: 44,
+    height: 44,
+    borderRadius: borderRadius.lg,
     backgroundColor: "#CCFBF1",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: spacing.sm,
+    marginBottom: spacing.md,
   },
+
   cardLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
+    fontWeight: "600",
     marginBottom: spacing.sm,
   },
+
   consumptionValue: {
     fontSize: typography.subtitle,
     fontWeight: "700",
     color: colors.primaryDark,
   },
   totalCard: {
-    backgroundColor: colors.primaryLight,
+    backgroundColor: colors.primary,
     borderRadius: borderRadius.xl,
-    padding: spacing.lg,
-    marginBottom: spacing.md,
+    padding: spacing.xl,
+    marginBottom: spacing.lg,
   },
+
   totalLabel: {
     fontSize: typography.body,
     fontWeight: "600",
-    color: colors.primaryDark,
+    color: "#E3F1FC",
   },
+
   totalValue: {
     fontSize: 30,
     fontWeight: "700",
-    color: colors.primaryDark,
+    color: colors.surface,
     marginTop: spacing.sm,
+    flexShrink: 1,
   },
+
   totalFooter: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
-    marginTop: spacing.md,
+    marginTop: spacing.lg,
+    paddingTop: spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(233, 214, 214, 0.2)",
   },
+
   totalDescription: {
+    flex: 1,
     fontSize: typography.caption,
-    color: colors.primaryDark,
+    color: "#E3F1FC",
   },
   fuelReportCard: {
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
-    padding: spacing.lg,
+    padding: spacing.xl,
     borderWidth: 1,
     borderColor: colors.border,
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
   },
+
   reportHeader: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.md,
   },
+
   reportTitle: {
-    fontSize: typography.body,
+    fontSize: typography.subtitle,
     fontWeight: "700",
     color: colors.textPrimary,
   },
+
   reportValue: {
-    fontSize: typography.subtitle,
+    fontSize: typography.value,
     fontWeight: "700",
     color: colors.primaryDark,
-    marginTop: spacing.sm,
+    marginTop: spacing.md,
   },
+
   reportDetails: {
     flexDirection: "row",
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    marginTop: spacing.lg,
-    paddingTop: spacing.md,
+    marginTop: spacing.xl,
+    paddingTop: spacing.lg,
     gap: spacing.sm,
   },
+
   reportDetail: {
     flex: 1,
   },
+
   detailLabel: {
-    fontSize: 11,
+    fontSize: typography.caption,
     color: colors.textSecondary,
   },
+
   detailValue: {
     fontSize: typography.caption,
-    fontWeight: "600",
+    fontWeight: "700",
     color: colors.textPrimary,
-    marginTop: spacing.xs,
+    marginTop: spacing.sm,
   },
 });
