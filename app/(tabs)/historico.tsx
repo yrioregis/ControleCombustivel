@@ -15,12 +15,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { deleteAllRefuelings, deleteRefueling, getRefuelings } from "../../src/services/refuelingService";
 import type { Refueling } from "../../src/types/refueling";
 
-import {
-  colors,
-  spacing,
-  borderRadius,
-  typography,
-} from "../../src/styles/theme";
+import { colors, spacing, borderRadius, typography, fontWeight, lineHeight } from "../../src/styles/theme";
 
 export default function HistoricoScreen() {
   const [refuelings, setRefuelings] = useState<Refueling[]>([]);
@@ -388,15 +383,15 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: typography.title,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.surface,
   },
 
   subtitle: {
     fontSize: typography.caption,
-    color: "#E3F1FC",
+    color: colors.primaryLight,
     marginTop: spacing.xs,
-    lineHeight: 18,
+    lineHeight: lineHeight.tight,
   },
   summaryCard: {
     flexDirection: "row",
@@ -426,12 +421,12 @@ const styles = StyleSheet.create({
   summaryLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
   },
 
   summaryValue: {
     fontSize: typography.value,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
     marginTop: spacing.xs,
   },
@@ -462,7 +457,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: borderRadius.lg,
-    backgroundColor: "#FEE2E2",
+    backgroundColor: colors.errorLight,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -482,8 +477,8 @@ const styles = StyleSheet.create({
 
   deleteAllButtonText: {
     color: colors.error,
-    fontSize: 15,
-    fontWeight: "700",
+    fontSize: typography.buttonLarge,
+    fontWeight: fontWeight.bold,
   },
 
   fuelIcon: {
@@ -502,11 +497,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primaryLight,
   },
   ethanolIcon: {
-    backgroundColor: "#CCFBF1",
+    backgroundColor: colors.secondaryLight,
   },
   fuelType: {
     fontSize: typography.body,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
   },
   date: {
@@ -520,20 +515,20 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.pill,
   },
   fullTankBadge: {
-    backgroundColor: "#DCFCE7",
+    backgroundColor: colors.successLight,
   },
   partialTankBadge: {
-    backgroundColor: "#FEF3C7",
+    backgroundColor: colors.warningLight,
   },
   tankBadgeText: {
     fontSize: typography.caption,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
   },
   fullTankText: {
-    color: "#166534",
+    color: colors.successDark,
   },
   partialTankText: {
-    color: "#92400E",
+    color: colors.warningDark,
   },
   divider: {
     height: 1,
@@ -554,19 +549,19 @@ const styles = StyleSheet.create({
   detailLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
-    fontWeight: "500",
+    fontWeight: fontWeight.medium,
   },
 
   detailValue: {
     fontSize: typography.body,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     color: colors.textPrimary,
     marginTop: spacing.xs,
   },
 
   totalValue: {
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
     marginTop: spacing.xs,
   },
@@ -587,7 +582,7 @@ const styles = StyleSheet.create({
 
   notesLabel: {
     fontSize: typography.caption,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textSecondary,
   },
 
@@ -618,7 +613,7 @@ const styles = StyleSheet.create({
 
   emptyTitle: {
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
     textAlign: "center",
   },
@@ -628,6 +623,6 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     textAlign: "center",
     marginTop: spacing.md,
-    lineHeight: 22,
+    lineHeight: lineHeight.relaxed,
   },
 });

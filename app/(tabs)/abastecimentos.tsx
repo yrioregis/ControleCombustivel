@@ -21,12 +21,7 @@ import { createRefueling, getRefuelings } from "../../src/services/refuelingServ
 import { validateRefueling } from "../../src/utils/refuelingValidation";
 import type { FuelType } from "../../src/types/refueling";
 
-import {
-  colors,
-  spacing,
-  borderRadius,
-  typography,
-} from "../../src/styles/theme";
+import { colors, spacing, borderRadius, typography, fontWeight, lineHeight } from "../../src/styles/theme";
 
 function getCurrentDate() {
   const date = new Date();
@@ -562,14 +557,14 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: typography.title,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.surface,
   },
   subtitle: {
     fontSize: typography.caption,
-    color: "#E3F1FC",
+    color: colors.primaryLight,
     marginTop: spacing.xs,
-    lineHeight: 18,
+    lineHeight: lineHeight.tight,
   },
   lastOdometerCard: {
     flexDirection: "row",
@@ -590,12 +585,12 @@ const styles = StyleSheet.create({
   lastOdometerLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
   },
 
   lastOdometerValue: {
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
     marginTop: spacing.xs,
   },
@@ -640,19 +635,19 @@ const styles = StyleSheet.create({
   sectionTitle: {
     flex: 1,
     fontSize: typography.body,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
   },
   label: {
     fontSize: typography.body,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     color: colors.textPrimary,
     marginTop: spacing.lg,
     marginBottom: spacing.sm,
   },
   labelNoMargin: {
     fontSize: typography.body,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     color: colors.textPrimary,
   },
   input: {
@@ -697,7 +692,7 @@ const styles = StyleSheet.create({
   },
   fuelOptionText: {
     fontSize: typography.body,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     color: colors.textSecondary,
   },
   fuelOptionTextActive: {
@@ -715,13 +710,13 @@ const styles = StyleSheet.create({
 
   totalLabel: {
     fontSize: typography.body,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.surface,
   },
 
   totalValue: {
-    fontSize: 28,
-    fontWeight: "700",
+    fontSize: typography.value,
+    fontWeight: fontWeight.bold,
     color: colors.surface,
   },
   switchRow: {
@@ -761,7 +756,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: colors.surface,
     fontSize: typography.body,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
   },
   datePickerButton: {
     minHeight: 54,
@@ -779,6 +774,6 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.textPrimary,
     fontSize: typography.body,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
   },
 });

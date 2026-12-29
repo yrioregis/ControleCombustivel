@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Stack, router, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { colors, fontWeight, typography } from "../src/styles/theme";
 import {
-  ActivityIndicator,
   Image,
   StyleSheet,
   Text,
@@ -102,24 +102,24 @@ export default function RootLayout() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
     justifyContent: "center",
     alignItems: "center",
     padding: 24,
   },
   loading: {
     marginTop: 12,
-    fontSize: 14,
-    color: "#64748B",
+    fontSize: typography.body,
+    color: colors.textSecondary,
   },
   error: {
-    fontSize: 15,
-    color: "#B91C1C",
+    fontSize: typography.buttonLarge,
+    color: colors.errorDark,
     textAlign: "center",
   },
   splashContainer: {
     flex: 1,
-    backgroundColor: "#005A9E",
+    backgroundColor: colors.primary,
     justifyContent: "center",
     alignItems: "center",
   },

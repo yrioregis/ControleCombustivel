@@ -23,12 +23,7 @@ import {
 } from "../src/services/vehicleService";
 import { validateVehicle } from "../src/utils/vehicleValidation";
 import type { Vehicle } from "../src/types/vehicle";
-import {
-  colors,
-  spacing,
-  borderRadius,
-  typography,
-} from "../src/styles/theme";
+import { colors, spacing, borderRadius, typography, fontWeight } from "../src/styles/theme";
 
 export default function VehicleScreen() {
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
@@ -407,13 +402,13 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: typography.title,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.surface,
   },
 
   subtitle: {
     fontSize: typography.body,
-    color: "#E3F1FC",
+    color: colors.primaryLight,
     lineHeight: 21,
     marginTop: spacing.xs,
   },
@@ -441,13 +436,13 @@ const styles = StyleSheet.create({
   },
   vehicleCardLabel: {
     fontSize: 10,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textSecondary,
     letterSpacing: 0.7,
   },
   vehicleCardName: {
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: typography.button,
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
     marginTop: 3,
   },
@@ -475,14 +470,14 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
     marginLeft: spacing.sm,
   },
 
   label: {
     fontSize: typography.body,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     color: colors.textPrimary,
     marginTop: spacing.lg,
     marginBottom: spacing.sm,
@@ -494,7 +489,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md,
-    fontSize: 16,
+    fontSize: typography.button,
     color: colors.textPrimary,
     backgroundColor: colors.background,
   },
@@ -512,7 +507,7 @@ const styles = StyleSheet.create({
   capacityInput: {
     flex: 1,
     height: "100%",
-    fontSize: 16,
+    fontSize: typography.button,
     color: colors.textPrimary,
   },
   inputSuffix: {
@@ -548,8 +543,8 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: colors.surface,
-    fontSize: 15,
-    fontWeight: "700",
+    fontSize: typography.buttonLarge,
+    fontWeight: fontWeight.bold,
     letterSpacing: 0.2,
   },
 
@@ -561,7 +556,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     marginTop: spacing.lg,
     borderWidth: 1,
-    borderColor: "#C5DFF3",
+    borderColor: colors.borderLight,
   },
 
   warningText: {
@@ -587,7 +582,7 @@ const styles = StyleSheet.create({
 
   deleteButtonText: {
     color: colors.error,
-    fontSize: 15,
-    fontWeight: "700",
+    fontSize: typography.buttonLarge,
+    fontWeight: fontWeight.bold,
   },
 });

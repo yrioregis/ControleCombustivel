@@ -20,12 +20,7 @@ import type {
   FuelReportFilter,
 } from "../../src/services/fuelReportService";
 
-import {
-  colors,
-  spacing,
-  borderRadius,
-  typography,
-} from "../../src/styles/theme";
+import { colors, spacing, borderRadius, typography, fontWeight, lineHeight } from "../../src/styles/theme";
 
 interface ReportData {
   fuelReport: FuelReport;
@@ -539,15 +534,15 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: typography.title,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.surface,
   },
 
   subtitle: {
     fontSize: typography.caption,
-    color: "#E3F1FC",
+    color: colors.primaryLight,
     marginTop: spacing.xs,
-    lineHeight: 18,
+    lineHeight: lineHeight.tight,
   },
   sectionHeading: {
     flexDirection: "row",
@@ -567,13 +562,13 @@ const styles = StyleSheet.create({
   sectionTitle: {
     flex: 1,
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
   },
   sectionDescription: {
     fontSize: typography.caption,
     color: colors.textSecondary,
-    lineHeight: 20,
+    lineHeight: lineHeight.normal,
     marginBottom: spacing.md,
   },
   filterContainer: {
@@ -609,13 +604,13 @@ const styles = StyleSheet.create({
 
   periodButtonText: {
     fontSize: typography.caption,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     color: colors.textSecondary,
   },
 
   periodButtonTextActive: {
     color: colors.surface,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
   },
   selectionContainer: {
     marginTop: spacing.xl,
@@ -626,7 +621,7 @@ const styles = StyleSheet.create({
 
   filterLabel: {
     fontSize: typography.caption,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textSecondary,
     marginBottom: spacing.md,
   },
@@ -655,13 +650,13 @@ const styles = StyleSheet.create({
 
   monthButtonText: {
     fontSize: typography.caption,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     color: colors.textSecondary,
   },
 
   monthButtonTextActive: {
     color: colors.primaryDark,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
   },
 
   yearSelector: {
@@ -686,8 +681,8 @@ const styles = StyleSheet.create({
   },
 
   yearButtonText: {
-    fontSize: 24,
-    fontWeight: "700",
+    fontSize: typography.title,
+    fontWeight: fontWeight.bold,
     color: colors.primary,
   },
 
@@ -695,7 +690,7 @@ const styles = StyleSheet.create({
     minWidth: 72,
     textAlign: "center",
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
   },
   periodDescription: {
@@ -737,7 +732,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: borderRadius.lg,
-    backgroundColor: "#CCFBF1",
+    backgroundColor: colors.secondaryLight,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: spacing.md,
@@ -746,13 +741,13 @@ const styles = StyleSheet.create({
   cardLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     marginBottom: spacing.sm,
   },
 
   consumptionValue: {
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
   },
   totalCard: {
@@ -764,13 +759,13 @@ const styles = StyleSheet.create({
 
   totalLabel: {
     fontSize: typography.body,
-    fontWeight: "600",
-    color: "#E3F1FC",
+    fontWeight: fontWeight.semibold,
+    color: colors.primaryLight,
   },
 
   totalValue: {
-    fontSize: 30,
-    fontWeight: "700",
+    fontSize: typography.highlight,
+    fontWeight: fontWeight.bold,
     color: colors.surface,
     marginTop: spacing.sm,
     flexShrink: 1,
@@ -789,7 +784,7 @@ const styles = StyleSheet.create({
   totalDescription: {
     flex: 1,
     fontSize: typography.caption,
-    color: "#E3F1FC",
+    color: colors.primaryLight,
   },
   fuelReportCard: {
     backgroundColor: colors.surface,
@@ -808,13 +803,13 @@ const styles = StyleSheet.create({
 
   reportTitle: {
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
   },
 
   reportValue: {
     fontSize: typography.value,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
     marginTop: spacing.md,
   },
@@ -839,7 +834,7 @@ const styles = StyleSheet.create({
 
   detailValue: {
     fontSize: typography.caption,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
     marginTop: spacing.sm,
   },

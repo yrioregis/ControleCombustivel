@@ -3,7 +3,7 @@ import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-import { colors } from "../../src/styles/theme";
+import { colors, fontWeight } from "../../src/styles/theme";
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
@@ -23,7 +23,7 @@ export default function TabLayout() {
         },
         tabBarLabelStyle: {
           fontSize: 11,
-          fontWeight: "600",
+          fontWeight: fontWeight.semibold,
         },
       }}
     >

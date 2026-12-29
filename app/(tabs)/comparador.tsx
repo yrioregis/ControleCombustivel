@@ -18,12 +18,7 @@ import { getFuelPrices, saveFuelPrices } from "../../src/services/fuelPriceServi
 import { calculateFuelComparison } from "../../src/services/fuelComparisonService";
 import type { FuelPrices } from "../../src/types/fuelPrice";
 
-import {
-  colors,
-  spacing,
-  borderRadius,
-  typography,
-} from "../../src/styles/theme";
+import { colors, spacing, borderRadius, typography, fontWeight, lineHeight } from "../../src/styles/theme";
 
 export default function ComparadorScreen() {
   const [prices, setPrices] = useState<FuelPrices | null>(null);
@@ -300,14 +295,14 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: typography.title,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.surface,
   },
   subtitle: {
     fontSize: typography.caption,
-    color: "#E3F1FC",
+    color: colors.primaryLight,
     marginTop: spacing.xs,
-    lineHeight: 18,
+    lineHeight: lineHeight.tight,
   },
   loadingContainer: {
     padding: spacing.xxxl,
@@ -343,17 +338,17 @@ const styles = StyleSheet.create({
   sectionTitle: {
     flex: 1,
     fontSize: typography.body,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
   },
   emptyText: {
     fontSize: typography.body,
     color: colors.textSecondary,
-    lineHeight: 22,
+    lineHeight: lineHeight.relaxed,
   },
   inputLabel: {
   fontSize: typography.body,
-  fontWeight: "600",
+  fontWeight: fontWeight.semibold,
   color: colors.textPrimary,
   marginBottom: spacing.sm,
   marginTop: spacing.md,
@@ -387,7 +382,7 @@ saveButtonDisabled: {
 
 saveButtonText: {
   fontSize: typography.body,
-  fontWeight: "700",
+  fontWeight: fontWeight.bold,
   color: colors.surface,
 },
 
@@ -399,28 +394,28 @@ resultCard: {
 
 resultLabel: {
   fontSize: typography.caption,
-  color: "#E3F1FC",
-  fontWeight: "600",
+  color: colors.primaryLight,
+  fontWeight: fontWeight.semibold,
 },
 
 resultFuel: {
-  fontSize: 30,
-  fontWeight: "700",
+  fontSize: typography.highlight,
+  fontWeight: fontWeight.bold,
   color: colors.surface,
   marginTop: spacing.sm,
 },
 
 resultRatio: {
   fontSize: typography.body,
-  fontWeight: "600",
+  fontWeight: fontWeight.semibold,
   color: colors.surface,
   marginTop: spacing.md,
 },
 
 resultDescription: {
   fontSize: typography.caption,
-  color: "#E3F1FC",
-  lineHeight: 20,
+  color: colors.primaryLight,
+  lineHeight: lineHeight.normal,
   marginTop: spacing.md,
 },
 

@@ -20,12 +20,7 @@ import { getFuelPrices } from "../../src/services/fuelPriceService";
 import { calculateFuelComparison } from "../../src/services/fuelComparisonService";
 import type { FuelComparison } from "../../src/types/fuelPrice";
 
-import {
-  colors,
-  spacing,
-  borderRadius,
-  typography,
-} from "../../src/styles/theme";
+import { colors, spacing, borderRadius, typography, fontWeight, lineHeight } from "../../src/styles/theme";
 
 interface DashboardData {
   vehicleName: string;
@@ -143,7 +138,7 @@ export default function DashboardScreen() {
       </View>
 
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>Visão geral</Text>
+        <Text style={styles.sectionTitle}>Visão Geral</Text>
       </View>
 
       <View style={styles.consumptionCard}>
@@ -377,13 +372,13 @@ const styles = StyleSheet.create({
 
   greeting: {
     fontSize: typography.title,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.surface,
   },
 
   vehicleBadge: {
     alignSelf: "flex-start",
-    backgroundColor: "#E2E8F0",
+    backgroundColor: colors.border,
     borderRadius: borderRadius.pill,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
@@ -393,7 +388,7 @@ const styles = StyleSheet.create({
   vehicleName: {
     fontSize: typography.caption,
     color: colors.primaryDark,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
   },
 
   statusIcon: {
@@ -412,7 +407,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
   },
   consumptionCard: {
@@ -442,7 +437,7 @@ const styles = StyleSheet.create({
 
   cardTitle: {
     fontSize: typography.body,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.textPrimary,
   },
 
@@ -475,7 +470,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: borderRadius.md,
-    backgroundColor: "#CCFBF1",
+    backgroundColor: colors.secondaryLight,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: spacing.md,
@@ -484,13 +479,13 @@ const styles = StyleSheet.create({
   fuelLabel: {
     fontSize: typography.body,
     color: colors.textSecondary,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     marginBottom: spacing.sm,
   },
 
   consumptionValue: {
     fontSize: typography.value,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
   },
   expenseCard: {
@@ -518,13 +513,13 @@ const styles = StyleSheet.create({
 
   expenseLabel: {
     fontSize: typography.body,
-    color: "#E3F1FC",
-    fontWeight: "600",
+    color: colors.primaryLight,
+    fontWeight: fontWeight.semibold,
   },
 
   expenseValue: {
-    fontSize: 28,
-    fontWeight: "700",
+    fontSize: typography.value,
+    fontWeight: fontWeight.bold,
     color: colors.surface,
     marginTop: spacing.xs,
   },
@@ -563,13 +558,13 @@ const styles = StyleSheet.create({
   statisticLabel: {
     fontSize: typography.caption,
     color: colors.textSecondary,
-    fontWeight: "600",
+    fontWeight: fontWeight.semibold,
     marginBottom: spacing.sm,
   },
 
   statisticValue: {
     fontSize: typography.subtitle,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
   },
   infoCard: {
@@ -598,14 +593,14 @@ const styles = StyleSheet.create({
 
   infoTitle: {
     fontSize: typography.body,
-    fontWeight: "700",
+    fontWeight: fontWeight.bold,
     color: colors.primaryDark,
     marginBottom: spacing.sm,
   },
 
   infoText: {
     fontSize: typography.caption,
-    lineHeight: 20,
+    lineHeight: lineHeight.normal,
     color: colors.textSecondary,
   },
 
@@ -640,12 +635,12 @@ advantageContent: {
 advantageTitle: {
   fontSize: typography.caption,
   color: colors.textSecondary,
-  fontWeight: "600",
+  fontWeight: fontWeight.semibold,
 },
 
 advantageFuel: {
   fontSize: typography.subtitle,
-  fontWeight: "700",
+  fontWeight: fontWeight.bold,
   color: colors.primaryDark,
   marginTop: spacing.xs,
 },
