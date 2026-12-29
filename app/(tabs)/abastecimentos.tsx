@@ -86,6 +86,7 @@ function parseNumber(value: string): number {
 export default function AbastecimentosScreen() {
   const [vehicleId, setVehicleId] = useState<number | null>(null);
   const [lastOdometer, setLastOdometer] = useState<number | null>(null);
+  const [lastOdometerDate, setLastOdometerDate] = useState<string | null>(null);
 
   const [odometer, setOdometer] = useState("");
   const [fuelType, setFuelType] = useState<FuelType>("GASOLINA");
@@ -109,15 +110,10 @@ export default function AbastecimentosScreen() {
 
         setVehicleId(vehicle?.id ?? null);
 
-        const latest = refuelings.reduce<number | null>(
-          (current, item) =>
-            current === null || item.odometer > current
-              ? item.odometer
-              : current,
-          null
-        );
+        const latestRefueling = refuelings[0] ?? null;
+        setLastOdometer(latestRefueling?.odometer ?? null);
+        setLastOdometerDate(latestRefueling?.refuelingDate ?? null);
 
-        setLastOdometer(latest);
       } catch (error) {
         console.error("Erro ao carregar dados:", error);
         Alert.alert("Erro", "Não foi possível carregar os dados iniciais.");
@@ -198,6 +194,7 @@ export default function AbastecimentosScreen() {
       setRefuelingDate(getCurrentDate());
       setNotes("");
       setLastOdometer(currentOdometer);
+      setLastOdometerDate(normalizedDate);
     } catch (error) {
       console.error("Erro ao salvar abastecimento:", error);
       Alert.alert("Erro", "Não foi possível registrar o abastecimento.");
@@ -262,6 +259,14 @@ export default function AbastecimentosScreen() {
               <Text style={styles.lastOdometerValue}>
                 {lastOdometer.toLocaleString("pt-BR")} km
               </Text>
+              {lastOdometerDate && (
+                <Text style={styles.lastOdometerDate}>
+                  Registrada em {(() => {
+                    const [year, month, day] = lastOdometerDate.split("-");
+                    return `${day}/${month}/${year}`;
+                  })()}
+                </Text>
+              )}
             </View>
           </View>
         )}
@@ -315,13 +320,15 @@ export default function AbastecimentosScreen() {
               >
                 Gasolina
               </Text>
-              {fuelType === "GASOLINA" && (
-                <MaterialCommunityIcons
-                  name="check-circle"
-                  size={18}
-                  color={colors.primary}
-                />
-              )}
+              <View style={styles.fuelOptionIndicator}>
+                {fuelType === "GASOLINA" && (
+                  <MaterialCommunityIcons
+                    name="check-circle"
+                    size={18}
+                    color={colors.primary}
+                  />
+                )}
+              </View>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -349,13 +356,15 @@ export default function AbastecimentosScreen() {
               >
                 Etanol
               </Text>
-              {fuelType === "ETANOL" && (
-                <MaterialCommunityIcons
-                  name="check-circle"
-                  size={18}
-                  color={colors.secondary}
-                />
-              )}
+              <View style={styles.fuelOptionIndicator}>
+                {fuelType === "ETANOL" && (
+                  <MaterialCommunityIcons
+                    name="check-circle"
+                    size={18}
+                    color={colors.secondary}
+                  />
+                )}
+              </View>
             </TouchableOpacity>
           </View>
         </View>
@@ -371,7 +380,6 @@ export default function AbastecimentosScreen() {
             </View>
             <Text style={styles.sectionTitle}>Detalhes do abastecimento</Text>
           </View>
-
           <Text style={styles.label}>Quantidade de litros</Text>
           <TextInput
             style={styles.input}
@@ -393,13 +401,11 @@ export default function AbastecimentosScreen() {
           />
 
           <View style={styles.totalCard}>
-            <View>
-              <Text style={styles.totalLabel}>Valor total</Text>
-              <Text style={styles.totalDescription}>
-                Quantidade × preço por litro
-              </Text>
-            </View>
-            <Text style={styles.totalValue}>{totalCostFormatted}</Text>
+            <Text style={styles.totalLabel}>Valor total</Text>
+
+            <Text style={styles.totalValue}>
+              {totalCostFormatted}
+            </Text>
           </View>
         </View>
 
@@ -464,12 +470,12 @@ export default function AbastecimentosScreen() {
               value={getDateFromDisplay(refuelingDate)}
               mode="date"
               display="calendar"
-              onChange={(event, selectedDate) => {
+              onValueChange={(_event, selectedDate) => {
+                setRefuelingDate(formatDate(selectedDate));
                 setShowDatePicker(false);
-
-                if (event.type === "set" && selectedDate) {
-                  setRefuelingDate(formatDate(selectedDate));
-                }
+              }}
+              onDismiss={() => {
+                setShowDatePicker(false);
               }}
             />
           )}
@@ -601,6 +607,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  lastOdometerDate: {
+    fontSize: typography.caption,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
+  },
 
   sectionCard: {
     backgroundColor: colors.surface,
@@ -672,6 +683,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
   },
 
+  fuelOptionIndicator: {
+    width: 18,
+    height: 18,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
   fuelOptionActive: {
     borderColor: colors.primary,
     backgroundColor: colors.primaryLight,
@@ -686,14 +704,13 @@ const styles = StyleSheet.create({
     color: colors.primaryDark,
   },
   totalCard: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: "column",
+    alignItems: "flex-start",
     backgroundColor: colors.primary,
     padding: spacing.xl,
     borderRadius: borderRadius.lg,
     marginTop: spacing.xl,
-    gap: spacing.md,
+    gap: spacing.sm,
   },
 
   totalLabel: {
@@ -702,14 +719,8 @@ const styles = StyleSheet.create({
     color: colors.surface,
   },
 
-  totalDescription: {
-    fontSize: typography.caption,
-    color: "#E3F1FC",
-    marginTop: spacing.xs,
-  },
-
   totalValue: {
-    fontSize: 22,
+    fontSize: 28,
     fontWeight: "700",
     color: colors.surface,
   },

@@ -468,22 +468,21 @@ const styles = StyleSheet.create({
   },
 
   deleteAllButton: {
+    height: 52,
+    borderWidth: 1,
+    borderColor: colors.error,
+    borderRadius: borderRadius.lg,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: spacing.sm,
-    minHeight: 50,
-    paddingHorizontal: spacing.lg,
     marginBottom: spacing.lg,
-    borderRadius: borderRadius.lg,
-    borderWidth: 1,
-    borderColor: "#FECACA",
-    backgroundColor: "#FEF2F2",
+    gap: spacing.sm,
+    backgroundColor: colors.surface,
   },
 
   deleteAllButtonText: {
     color: colors.error,
-    fontSize: typography.body,
+    fontSize: 15,
     fontWeight: "700",
   },
 

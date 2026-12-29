@@ -42,6 +42,13 @@ export async function initializeDatabase() {
         REFERENCES vehicles(id)
         ON DELETE CASCADE
     );
+
+    CREATE TABLE IF NOT EXISTS fuel_prices (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      gasoline_price REAL NOT NULL,
+      ethanol_price REAL NOT NULL,
+      updated_at TEXT NOT NULL
+    );
   `);
 
   return db;

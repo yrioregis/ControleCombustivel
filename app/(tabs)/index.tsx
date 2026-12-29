@@ -16,6 +16,9 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { getVehicle } from "../../src/services/vehicleService";
 import { getFuelStatistics } from "../../src/services/fuelStatisticsService";
 import { getConsumptionByFuel } from "../../src/services/consumptionByFuelService";
+import { getFuelPrices } from "../../src/services/fuelPriceService";
+import { calculateFuelComparison } from "../../src/services/fuelComparisonService";
+import type { FuelComparison } from "../../src/types/fuelPrice";
 
 import {
   colors,
@@ -36,16 +39,24 @@ interface DashboardData {
 export default function DashboardScreen() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [fuelComparison, setFuelComparison] =
+  useState<FuelComparison | null>(null);
 
   const loadDashboard = useCallback(async () => {
     try {
       setLoading(true);
 
-      const [vehicle, statistics, consumption] = await Promise.all([
-        getVehicle(),
-        getFuelStatistics(),
-        getConsumptionByFuel(),
-      ]);
+      const [vehicle, statistics, consumption, fuelPrices] =
+        await Promise.all([
+          getVehicle(),
+          getFuelStatistics(),
+          getConsumptionByFuel(),
+          getFuelPrices(),
+        ]);
+
+      setFuelComparison(
+        fuelPrices ? calculateFuelComparison(fuelPrices) : null
+      );
 
       setData({
         vehicleName: vehicle?.name ?? "Veículo não cadastrado",
@@ -133,11 +144,6 @@ export default function DashboardScreen() {
 
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>Visão geral</Text>
-
-        <View style={styles.updatedBadge}>
-          <View style={styles.updatedDot} />
-          <Text style={styles.updatedText}>Atualizado</Text>
-        </View>
       </View>
 
       <View style={styles.consumptionCard}>
@@ -207,6 +213,59 @@ export default function DashboardScreen() {
           </Text>
         </View>
       </View>
+
+      <Pressable
+        style={styles.advantageCard}
+        onPress={() => router.push("/(tabs)/comparador")}
+        accessibilityRole="button"
+        accessibilityLabel="Abrir comparador de combustíveis"
+      >
+        <View style={styles.advantageHeader}>
+          <View style={styles.advantageIcon}>
+            <MaterialCommunityIcons
+              name="scale-balance"
+              size={22}
+              color={colors.primary}
+            />
+          </View>
+
+          <View style={styles.advantageContent}>
+            <Text style={styles.advantageTitle}>
+              Combustível mais vantajoso
+            </Text>
+
+            {fuelComparison ? (
+              <>
+                <Text style={styles.advantageFuel}>
+                  {fuelComparison.advantageousFuel === "ETANOL"
+                    ? "Etanol"
+                    : "Gasolina"}
+                </Text>
+
+                <Text style={styles.advantageDescription}>
+                  Relação de preços: {fuelComparison.ratio.toFixed(2)}%
+                </Text>
+              </>
+            ) : (
+              <>
+                <Text style={styles.advantageFuel}>
+                  Preços não cadastrados
+                </Text>
+
+                <Text style={styles.advantageDescription}>
+                  Informe os preços para comparar os combustíveis.
+                </Text>
+              </>
+            )}
+          </View>
+
+          <MaterialCommunityIcons
+            name="chevron-right"
+            size={24}
+            color={colors.textSecondary}
+          />
+        </View>
+      </Pressable>
 
       <View style={styles.statisticsGrid}>
         <View style={styles.statisticCard}>
@@ -356,26 +415,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: colors.textPrimary,
   },
-  updatedBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: colors.primaryLight,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    borderRadius: borderRadius.pill,
-    gap: spacing.xs,
-  },
-  updatedDot: {
-    width: 7,
-    height: 7,
-    borderRadius: borderRadius.pill,
-    backgroundColor: colors.secondary,
-  },
-  updatedText: {
-    fontSize: typography.caption,
-    color: colors.primaryDark,
-    fontWeight: "600",
-  },
   consumptionCard: {
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
@@ -491,7 +530,8 @@ const styles = StyleSheet.create({
   },
 
   statisticsGrid: {
-    flexDirection: "row",
+    flexDirection: "column",
+    alignItems: "flex-start",
     gap: spacing.md,
     marginBottom: spacing.md,
   },
@@ -499,7 +539,6 @@ const styles = StyleSheet.create({
   statisticCard: {
     flexDirection: "row",
     alignItems: "center",
-    flex: 1,
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
     padding: spacing.lg,
@@ -569,4 +608,51 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     color: colors.textSecondary,
   },
+
+  advantageCard: {
+  backgroundColor: colors.surface,
+  borderRadius: borderRadius.xl,
+  padding: spacing.xl,
+  borderWidth: 1,
+  borderColor: colors.border,
+  marginBottom: spacing.md,
+},
+
+advantageHeader: {
+  flexDirection: "row",
+  alignItems: "center",
+  gap: spacing.md,
+},
+
+advantageIcon: {
+  width: 48,
+  height: 48,
+  borderRadius: borderRadius.md,
+  backgroundColor: colors.primaryLight,
+  justifyContent: "center",
+  alignItems: "center",
+},
+
+advantageContent: {
+  flex: 1,
+},
+
+advantageTitle: {
+  fontSize: typography.caption,
+  color: colors.textSecondary,
+  fontWeight: "600",
+},
+
+advantageFuel: {
+  fontSize: typography.subtitle,
+  fontWeight: "700",
+  color: colors.primaryDark,
+  marginTop: spacing.xs,
+},
+
+advantageDescription: {
+  fontSize: typography.caption,
+  color: colors.textSecondary,
+  marginTop: spacing.xs,
+},
 });

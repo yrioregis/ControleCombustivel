@@ -86,6 +86,21 @@ export default function TabLayout() {
           ),
         }}
       />
+
+      <Tabs.Screen
+        name="comparador"
+        options={{
+          title: "Comparador",
+          tabBarLabel: "Comparador",
+          tabBarIcon: ({ size, focused }) => (
+            <MaterialCommunityIcons
+              name="scale-balance"
+              size={size}
+              color={focused ? colors.primary : colors.textSecondary}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

@@ -202,20 +202,6 @@ export default function VehicleScreen() {
         showsVerticalScrollIndicator={false}
       >
       <View style={styles.header}>
-        {isEditing && (
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => router.back()}
-            activeOpacity={0.7}
-          >
-            <MaterialCommunityIcons
-              name="arrow-left"
-              size={22}
-              color={colors.surface}
-            />
-          </TouchableOpacity>
-        )}
-
         <View style={styles.headerContent}>
           <View style={styles.headerIcon}>
             <MaterialCommunityIcons
@@ -404,17 +390,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.lg,
-  },
-
-  backButton: {
-    alignSelf: "flex-start",
-    width: 40,
-    height: 40,
-    borderRadius: borderRadius.md,
-    backgroundColor: "rgba(255,255,255,0.15)",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: spacing.md,
   },
 
   headerIcon: {
